@@ -19,19 +19,19 @@ module.exports = ({ P, H1, H2, H3, BULLETS, EQ, NOTE, TABLE, FIGURE }) => {
   P('Finding the break-even point by measuring every candidate inference count on both deployments is expensive, and the result changes with the model and with the CPU available. The practical question is whether a few short measurements are enough to decide, and under which conditions such a prediction can no longer be trusted.');
 
   H2('1.3 Research objectives and research questions');
-  P('The thesis does not set out to show that WebAssembly is faster than Docker. Its objective is to determine whether, across models, inference counts and CPU limits, a small amount of profiling can predict which deployment to use, and when that prediction fails. Table 1 lists the four research questions and how each is validated.');
+  P('The thesis does not set out to show that WebAssembly is faster than Docker. Its main research question is whether, under different CPU limits, a cost model fitted from a few performance measurements can predict the total execution time of inference on Docker and WebAssembly, select the faster deployment, and identify the range in which this selection is useful. Table 1 lists the four sub-questions and how each is validated. RQ2 and RQ3 are the main contributions; RQ1 provides the basis and RQ4 shows that the method is not tied to the models it was developed on.');
   BULLETS([
-    'RQ1. Can a small number of measurements accurately predict the total execution time for different inference counts?',
-    'RQ2. Can a break-even model between WebAssembly and Docker be built from those measurements?',
-    'RQ3. Is the proposed decision method better than fixed deployment strategies, and does it hold for models that took no part in developing the method?',
-    'RQ4. How do different CPU quotas affect the accuracy of the cost model and the validity of the deployment decision?',
+    'RQ1. How do the CPU limit and the inference count change initialisation, first-inference and steady-state inference time on Docker and WebAssembly, and the break-even point between them?',
+    'RQ2. How accurately does the cost model predict total execution time and the break-even point, and how does this accuracy change with the CPU limit?',
+    'RQ3. Compared with always using one deployment or choosing by cold-start time alone, how much total execution time does the proposed method save under each CPU limit?',
+    'RQ4. For models that took no part in developing the method, are the prediction error and the decision accuracy after a few measurements comparable to those of the development models?',
   ]);
   TABLE('Research questions and their validation.', [
     ['Question', 'Validated by', 'Sections'],
-    ['RQ1', 'MAE, MAPE and 95% confidence intervals of the predicted total time', '5.3'],
-    ['RQ2', 'predicted against observed break-even point', '5.4'],
-    ['RQ3', 'decision accuracy, excess time over the oracle, held-out models', '5.5, 5.6'],
-    ['RQ4', 'CPU quota experiments, throttling statistics, near-break-even analysis', '5.7, 5.8'],
+    ['RQ1', 'initialisation, first-inference and steady-state time, break-even point and throttling statistics under each CPU limit', '5.2, 5.4, 5.7'],
+    ['RQ2', 'MAE, MAPE and 95% confidence intervals of the predicted total time; predicted against observed break-even point', '5.3, 5.4, 5.7'],
+    ['RQ3', 'decision accuracy and excess time over the oracle against three baselines; range of applicability', '5.5, 5.7, 5.8'],
+    ['RQ4', 'prediction error and decision accuracy on held-out models; profiling time', '5.6, 5.7'],
   ], [1.2, 6, 1.4]);
 
   H2('1.4 Scope and limitations');
@@ -43,7 +43,7 @@ module.exports = ({ P, H1, H2, H3, BULLETS, EQ, NOTE, TABLE, FIGURE }) => {
     'A lightweight cost model of a cold-started inference worker, fitted from five short profiling runs per deployment, with the break-even point in closed form.',
     'A deployment decision method derived from the model, and a command-line advisor that implements it.',
     'A validation on eleven models, five of them held out, against three simple baselines and an oracle, including a stress test close to the predicted break-even points. The held-out models are still profiled individually; no zero-shot prediction for unmeasured models is claimed.',
-    'A sensitivity analysis under four CPU quotas with per-run throttling statistics, which identifies the conditions under which the method stops being accurate or stops being useful.',
+    'An evaluation of the model and of the decision under four CPU quotas with per-run throttling statistics, which shows how the trade-off changes with the CPU limit and identifies the range in which the method is useful.',
   ]);
 
   H2('1.6 Organisation of the thesis');
@@ -177,7 +177,7 @@ module.exports = ({ P, H1, H2, H3, BULLETS, EQ, NOTE, TABLE, FIGURE }) => {
     ['2', 'Cost-model accuracy', 'predict T(N) for N in 1, 2, 5, 10, 20, 50, 100 and compare with 10 independent cold runs each', 'MAE, MAPE, 95% CI'],
     ['3', 'Break-even validation', 'dense measurements from 0.5 N* to 2 N*', 'predicted against observed crossover'],
     ['4', 'Decision validation', 'score decision methods on every (model, N) workload', 'decision accuracy, time relative to the oracle, measurement cost'],
-    ['5', 'CPU-limit sensitivity', 'repeat experiments 1 to 4 under each CPU quota', 'the above, and throttling statistics'],
+    ['5', 'CPU limits', 'repeat experiments 1 to 4 under each CPU quota', 'the above, and throttling statistics'],
   ], [0.5, 2.2, 4.3, 3]);
 
   H2('4.6 Baseline performance measurement');
@@ -192,8 +192,8 @@ module.exports = ({ P, H1, H2, H3, BULLETS, EQ, NOTE, TABLE, FIGURE }) => {
   H2('4.9 Comparison of deployment decision methods');
   P('Experiment 4 compares the proposed method with three rules that need less information: always Docker, always WebAssembly, and choosing whichever has the faster cold start, that is the lower predicted time for one inference. The methods are scored on every workload of the validation grid and, as a stress test, on the dense workloads near the predicted break-even points. The time spent profiling is compared with the time of the full measurement the oracle needs.');
 
-  H2('4.10 CPU-limit sensitivity experiment');
-  P('For the sensitivity analysis both deployments run under the same CPU quota of 1, 0.75, 0.5 or 0.25 CPU with a 100 ms period. Containers are started with the `--cpus` option of Docker; the Wasmtime process joins a control group with the equivalent `cpu.max` setting before it executes the worker, so the quota covers its whole lifetime. Profiles are measured under the same limit as the workloads. The measurement boundary is not symmetric: the quota covers the processes inside a container but not the work of the Docker daemon and the container runtime that creates it, so part of the container start-up cost is paid outside the quota, while the Wasmtime process is limited throughout. Each run records the throttling counters of its control group (`nr_periods`, `nr_throttled`, `throttled_usec`). The CPU-limit experiments use ten models (without ResNet18) and inference counts up to 50; comparisons across conditions use only the 60 workloads that every condition measured. The four limits were measured twice, in two complete runs on different days.');
+  H2('4.10 CPU-limit experiment');
+  P('In the CPU-limit experiment both deployments run under the same CPU quota of 1, 0.75, 0.5 or 0.25 CPU with a 100 ms period. Containers are started with the `--cpus` option of Docker; the Wasmtime process joins a control group with the equivalent `cpu.max` setting before it executes the worker, so the quota covers its whole lifetime. Profiles are measured under the same limit as the workloads. The measurement boundary is not symmetric: the quota covers the processes inside a container but not the work of the Docker daemon and the container runtime that creates it, so part of the container start-up cost is paid outside the quota, while the Wasmtime process is limited throughout. Each run records the throttling counters of its control group (`nr_periods`, `nr_throttled`, `throttled_usec`). The CPU-limit experiments use ten models (without ResNet18) and inference counts up to 50; comparisons across conditions use only the 60 workloads that every condition measured. The four limits were measured twice, in two complete runs on different days.');
 
   // ------------------------------------------------------------------ 5
   H1('5. Results and Discussion');
@@ -338,10 +338,10 @@ module.exports = ({ P, H1, H2, H3, BULLETS, EQ, NOTE, TABLE, FIGURE }) => {
   H1('6. Conclusion and Future Work');
   H2('6.1 Conclusions');
   BULLETS([
-    'RQ1. Yes, without a CPU limit and within the validated range. Five profiling runs of ten inferences predict the total time of 1 to 100 inferences with a mean error of 4.0%; the error stays below 6% down to 0.75 CPU.',
-    'RQ2. Approximately. Every predicted crossover was observed and both predicted absences were confirmed, but the predicted point is 5% to 25% later than the observed one.',
-    'RQ3. Yes where the trade-off exists. Without a limit the method is right on 77 of 77 workloads against 49 for the best fixed strategy, including 35 of 35 on held-out models, and on 67 of 73 near the break-even point; pooled over the CPU conditions it is right on 290 of 300.',
-    'RQ4. A tighter quota moves the break-even point towards one inference and removes it for most models, raises the model error to 14.5%, and at 0.5 CPU and below removes the advantage of the method over always choosing Docker.',
+    'RQ1. WebAssembly initialises sooner and Docker infers faster, so a break-even point exists for nine of the eleven models without a CPU limit. A tighter quota slows WebAssembly more than Docker: on the 60 common workloads WebAssembly is the faster deployment for 27 without a limit, 23 at 1 CPU, 19 at 0.75 CPU, 9 at 0.5 CPU and 6 at 0.25 CPU. The break-even point moves towards one inference and then disappears for most models, so that at 0.5 CPU and below the choice largely reduces to Docker.',
+    'RQ2. Five profiling runs of ten inferences predict the total time of 1 to 100 inferences with a mean error of 4.0% without a CPU limit, and the error stays below 6% down to 0.75 CPU; it rises to 9.7% at 0.5 CPU and 14.5% at 0.25 CPU, consistent with the throttling statistics. Without a limit every predicted crossover was observed and both predicted absences were confirmed, with the predicted point 5% to 25% later than the observed one.',
+    'RQ3. Without a limit the method is right on 77 of 77 workloads against 49 for the best fixed strategy, and on 67 of 73 near the break-even point. On the 60 common workloads its total time is never above that of a baseline under any CPU condition: 0.00% to 0.44% over the oracle, against 0.44% to 7.10% for always choosing Docker; pooled over the CPU conditions it is right on 290 of 300 decisions. The saving is concentrated at 0.75 CPU and above; at 0.5 CPU and below it shrinks to less than 1.1 percentage points, and close to the predicted break-even point always choosing Docker does as well or better.',
+    'RQ4. Yes. Without a limit the prediction error on the held-out models is 3.4% against 4.5% on the development models, and all 35 held-out decisions are right. Under the CPU limits the two errors stay close (3.9% against 4.3% at 1 CPU, 5.5% against 5.6% at 0.75 CPU, 10.7% against 9.0% at 0.5 CPU, 15.7% against 13.7% at 0.25 CPU), and pooled over the CPU conditions 114 of 120 held-out decisions are right. Profiling takes 3.8% of the time of the full measurement.',
   ]);
 
   H2('6.2 Contributions');

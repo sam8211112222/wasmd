@@ -4,15 +4,59 @@
 **Performance Cost Modeling for Deployment Decisions of Machine Learning Inference
 Using WebAssembly and Docker**
 
-One research question: *can a small number of performance measurements predict whether a
-given ML inference workload should be deployed on WebAssembly or on Docker?*
+## Research questions
 
-| | |
-|---|---|
-| RQ1 | Can a few measurements predict the total execution cost for any inference count? |
-| RQ2 | Can a sufficiently accurate WASM-vs-Docker break-even model be built? |
-| RQ3 | Does the resulting decision method pick the more efficient deployment across models and workloads? |
-| RQ4 | How do the break-even point and the accuracy of the cost model change when the CPU available to both deployments is limited? (sensitivity analysis) |
+**核心研究問題**：在不同 CPU 資源限制下，能否僅以少量效能量測建立成本模型，預測 Docker 與
+WebAssembly 執行 AI 推論的總執行時間，據以選擇較快的部署方案，並界定此方法的適用範圍？
+
+**Main research question**: under different CPU limits, can a cost model fitted from a few
+performance measurements predict the total execution time of AI inference on Docker and
+WebAssembly, select the faster deployment, and identify the range in which this selection
+is useful?
+
+**RQ1：效能取捨與臨界點** — CPU 資源限制與推論次數如何改變 Docker 與 WebAssembly 的初始化、
+首次推論與後續推論時間，以及兩者的效能切換臨界點？
+
+**RQ1: trade-off and break-even point** — how do the CPU limit and the inference count
+change initialisation, first-inference and steady-state inference time on Docker and
+WebAssembly, and the break-even point between them?
+
+**RQ2：預測準確性** — 成本模型預測總執行時間與臨界點的準確度為何，此準確度如何隨 CPU 資源
+限制變化？
+
+**RQ2: prediction accuracy** — how accurately does the cost model predict total execution
+time and the break-even point, and how does this accuracy change with the CPU limit?
+
+**RQ3：決策有效性** — 相較於固定使用單一部署方案或僅依冷啟動時間選擇，所提方法在各 CPU
+資源限制下能降低多少總執行時間？
+
+**RQ3: decision effectiveness** — compared with always using one deployment or choosing by
+cold-start time alone, how much total execution time does the proposed method save under
+each CPU limit?
+
+**RQ4：泛化能力與量測成本** — 對未參與方法開發的 AI 模型，僅經少量效能量測後，預測誤差與
+選擇正確率是否與開發模型相當？
+
+**RQ4: generalisation and measurement cost** — for AI models not used in developing the
+method, are the prediction error and decision accuracy after a few measurements comparable
+to those of the development models?
+
+RQ2 and RQ3 are the main contributions; RQ1 provides the basis and RQ4 shows that the
+method is not tied to the models it was developed on.
+
+| RQ | Experiments | Metrics | Result (details in *CPU limits* and `results/`) |
+|---|---|---|---|
+| RQ1 | 1, 3, under every CPU limit | `S`, `F`, `I`; break-even point `N*`; throttling statistics | Of 60 workloads WASM is faster for 27 without a limit, 19 at 0.75 CPU, 9 at 0.5 CPU and 6 at 0.25 CPU: the break-even point moves towards smaller `N` and then disappears |
+| RQ2 | 2, 3 | MAPE with 95% CI; predicted vs observed `N*` | MAPE 4.4% without a limit, 4.1% at 1 CPU, 5.6% at 0.75 CPU, 9.7% at 0.5 CPU, 14.5% at 0.25 CPU. Without a limit all 9 predicted break-even points were observed (error 4.7% to 24.7%) and both "no break-even" predictions were confirmed |
+| RQ3 | 4 | decision accuracy; total time relative to the oracle | On the 60 common workloads the total time of the proposed method is never above that of a baseline: +0.00% to +0.44% over the oracle, against +0.44% to +7.10% for "always Docker" |
+| RQ4 | 2, 4 on the held-out models | held-out MAPE and decision accuracy; profiling time | Without a limit: held-out MAPE 3.43% (development 4.49%), 35/35 correct. Under limits held-out and development MAPE stay close (3.88 / 4.30%, 5.49 / 5.61%, 10.70 / 9.02%, 15.69 / 13.72% at 1, 0.75, 0.5, 0.25 CPU). Profiling takes 96.2% less time than the full measurement |
+
+**Range of applicability.** The method is useful where a trade-off exists, which on this
+setup means 0.75 CPU and above. At 0.5 CPU and below the trade-off mostly disappears and
+the choice degenerates to "use Docker": on the held-out models at 0.5 CPU "always Docker"
+is correct for 23/24 workloads and the proposed method for 21/24, and on the dense runs
+close to the predicted break-even points "always Docker" is better at 0.5 and 0.25 CPU
+(33/35 against 23/35, 13/13 against 7/13).
 
 ## Scope
 
@@ -24,7 +68,7 @@ given ML inference workload should be deployed on WebAssembly or on Docker?*
 | Deployment decision method | **core** |
 | Deployment decision tool (CLI) | **core** |
 | Prediction validation on new models | **core** |
-| CPU-quota sensitivity (1, 0.75, 0.5, 0.25 CPU) with throttling statistics | supporting analysis: where the model stops being accurate |
+| CPU limits (1, 0.75, 0.5, 0.25 CPU) with throttling statistics | **core**: second factor of every research question, and the range of applicability |
 | Memory usage | supplementary metric |
 | Memory history dependence, session/process lifecycle | future work (pilot data kept, see below) |
 | SIMD analysis, allocator internals, distributed systems, training, quantisation, dynamic resource management, real serverless platforms | out of scope |
@@ -47,8 +91,9 @@ here, not a contribution.
 
 What this project contributes is narrower: a three-parameter cost model fitted from a few
 short profiling runs, the deployment decision derived from it, its validation on held-out
-models against simple baselines, and the conditions under which it stops working (close
-to the break-even point, and under tight CPU quotas).
+models against simple baselines, its evaluation under four CPU limits, and the range in
+which it is useful (0.75 CPU and above on this setup; it is least reliable close to the
+break-even point).
 
 ## Cost model
 
