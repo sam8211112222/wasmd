@@ -20,12 +20,12 @@ function zh(en) {
   if (text === undefined) throw new Error(`no Chinese text for block ${block - 1}: ${en.slice(0, 40)}`);
   const keys = (t) => (t.match(/\{[a-z0-9_,]+\}/g) ?? []).join('').replace(/[{}]/g, ',').split(',').filter(Boolean).sort().join();
   if (keys(text) !== keys(en)) throw new Error(`citations differ in block ${block - 1}: ${en.slice(0, 40)}`);
-  const number = (t) => (t.match(/^(\d+(\.\d+)?\.?|RQ\d)/) ?? [''])[0].replace(/\.$/, '');
+  const number = (t) => (t.match(/^(\d+(\.\d+)*\.?|RQ\d)/) ?? [''])[0].replace(/\.$/, '');
   if (number(en) && number(text) !== number(en)) throw new Error(`numbering differs in block ${block - 1}: ${en.slice(0, 40)}`);
   return text;
 }
 const bilingual = (en, base = {}) => [...runs(zh(en), base), new TextRun({ break: 1, text: '' }), ...runs(en, { ...base, ...GRAY, size: (base.size ?? 24) - 2 })];
-const headingText = (en) => (ZH ? `${zh(en)} ${en.replace(/^\d+(\.\d+)?\.?\s*/, '')}` : en);
+const headingText = (en) => (ZH ? `${zh(en)} ${en.replace(/^\d+(\.\d+)*\.?\s*/, '')}` : en);
 const REFS = JSON.parse(fs.readFileSync(path.join(__dirname, 'refs.json'), 'utf8'));
 const FONT = { ascii: 'Times New Roman', hAnsi: 'Times New Roman', eastAsia: 'DFKai-SB', cs: 'Times New Roman' };
 const WIDTH = 9026; // A4 with 1 inch margins, in DXA
@@ -61,6 +61,7 @@ const P = (text, opts = {}) => {
 };
 const H1 = (text) => body.push(new Paragraph({ heading: HeadingLevel.HEADING_1, children: [new TextRun(headingText(text))], pageBreakBefore: true }));
 const H2 = (text) => body.push(new Paragraph({ heading: HeadingLevel.HEADING_2, children: [new TextRun(headingText(text))] }));
+const H3 = (text) => body.push(new Paragraph({ heading: HeadingLevel.HEADING_3, children: [new TextRun(headingText(text))] }));
 const BULLETS = (items) => items.forEach((item) => body.push(new Paragraph({
   children: ZH ? bilingual(item) : runs(item), numbering: { reference: 'bullets', level: 0 }, alignment: AlignmentType.JUSTIFIED, spacing: { after: 80, line: 320 },
 })));
@@ -131,7 +132,7 @@ function FIGURE(file, pxW, pxH, caption) {
   }));
 }
 
-require('./content.cjs')({ P, H1, H2, BULLETS, EQ, NOTE, TABLE, FIGURE });
+require('./content.cjs')({ P, H1, H2, H3, BULLETS, EQ, NOTE, TABLE, FIGURE });
 
 // ---- references, in order of first citation ----
 body.push(new Paragraph({ heading: HeadingLevel.HEADING_1, children: [new TextRun(ZH ? `${ZH.UI.references} References` : 'References')], pageBreakBefore: true }));
@@ -147,11 +148,11 @@ const centered = (text, size, extra = {}) => new Paragraph({
 });
 const front = [
   new Paragraph({ children: [], spacing: { before: 2400 } }),
-  centered('基於效能成本建模之 WebAssembly 與 Docker', 40, { bold: true }),
+  centered('基於效能成本模型之 WebAssembly 與 Docker', 40, { bold: true }),
   centered('機器學習推論部署決策研究', 40, { bold: true }),
   new Paragraph({ children: [], spacing: { before: 400 } }),
-  centered('Performance Cost Modeling for Deployment Decisions of', 32, { bold: true }),
-  centered('Machine Learning Inference Using WebAssembly and Docker', 32, { bold: true }),
+  centered('A Performance Cost Model for Deployment Decisions of', 32, { bold: true }),
+  centered('Machine Learning Inference with WebAssembly and Docker', 32, { bold: true }),
   new Paragraph({ children: [], spacing: { before: 1600 } }),
   ...(ZH ? [centered(ZH.UI.subtitle, 26)] : []),
   centered('Thesis draft: topic, related work and experiments', ZH ? 22 : 26, ZH ? { color: '444444' } : {}),
@@ -159,7 +160,7 @@ const front = [
   centered('Draft of 2 December 2026', ZH ? 22 : 24, { color: '555555' }),
   new Paragraph({ children: [new PageBreak()] }),
   new Paragraph({ children: [new TextRun({ text: ZH ? `${ZH.UI.contents} Contents` : 'Contents', bold: true, size: 32 })], spacing: { after: 240 } }),
-  new TableOfContents('Contents', { hyperlink: true, headingStyleRange: '1-2' }),
+  new TableOfContents('Contents', { hyperlink: true, headingStyleRange: '1-3' }),
 ];
 
 const heading = (size, before, after) => ({
@@ -172,6 +173,7 @@ const doc = new Document({
       document: { run: { font: FONT, size: 24 } },
       heading1: heading(34, 0, 280),
       heading2: heading(27, 320, 160),
+      heading3: heading(24, 240, 120),
     },
   },
   numbering: { config: [{ reference: 'bullets', levels: [{ level: 0, format: LevelFormat.BULLET, text: '•', alignment: AlignmentType.LEFT, style: { paragraph: { indent: { left: 600, hanging: 300 } } } }] }] },
