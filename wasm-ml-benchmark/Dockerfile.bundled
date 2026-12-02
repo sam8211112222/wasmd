@@ -1,0 +1,7 @@
+# Deployment image: the benchmark image plus models and pre-processed inputs baked in,
+# so that a container reads its model from the image file system instead of a bind mount.
+ARG BASE_IMAGE=wasm-ml-benchmark:latest
+FROM ${BASE_IMAGE}
+
+COPY models ./models
+COPY datasets ./datasets

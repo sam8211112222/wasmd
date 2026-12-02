@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.venv/
+models/*.onnx
+datasets/_raw/
+datasets/*/inputs.bin
+datasets/reference/*.bin
+__pycache__/
+rust/tract-infer/target/
+rust/dist/

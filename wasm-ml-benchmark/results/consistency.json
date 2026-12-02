@@ -1,0 +1,84 @@
+{
+  "tolerance": 0.01,
+  "reference": "host native (G1)",
+  "results": [
+    {
+      "model": "squeezenet",
+      "group": "G2",
+      "deployment": "host",
+      "runtime": "wasm",
+      "samples": 100,
+      "top1_agreement": 1,
+      "max_output_abs_diff": 0.000019073486328125,
+      "top1_accuracy": 0.58,
+      "reference_top1_accuracy": 0.58,
+      "ok": true,
+      "error": null
+    },
+    {
+      "model": "squeezenet",
+      "group": "G3",
+      "deployment": "docker",
+      "runtime": "native",
+      "samples": 100,
+      "top1_agreement": 1,
+      "max_output_abs_diff": 0,
+      "top1_accuracy": 0.58,
+      "reference_top1_accuracy": 0.58,
+      "ok": true,
+      "error": null
+    },
+    {
+      "model": "resnet18",
+      "group": "G2",
+      "deployment": "host",
+      "runtime": "wasm",
+      "samples": 100,
+      "top1_agreement": 1,
+      "max_output_abs_diff": 0.00000762939453125,
+      "top1_accuracy": 0.65,
+      "reference_top1_accuracy": 0.65,
+      "ok": true,
+      "error": null
+    },
+    {
+      "model": "resnet18",
+      "group": "G3",
+      "deployment": "docker",
+      "runtime": "native",
+      "samples": 100,
+      "top1_agreement": 1,
+      "max_output_abs_diff": 0,
+      "top1_accuracy": 0.65,
+      "reference_top1_accuracy": 0.65,
+      "ok": true,
+      "error": null
+    },
+    {
+      "model": "mnist",
+      "group": "G2",
+      "deployment": "host",
+      "runtime": "wasm",
+      "samples": 100,
+      "top1_agreement": 1,
+      "max_output_abs_diff": 0.0000057220458984375,
+      "top1_accuracy": 0.99,
+      "reference_top1_accuracy": 0.99,
+      "ok": true,
+      "error": null
+    },
+    {
+      "model": "mnist",
+      "group": "G3",
+      "deployment": "docker",
+      "runtime": "native",
+      "samples": 100,
+      "top1_agreement": 1,
+      "max_output_abs_diff": 0,
+      "top1_accuracy": 0.99,
+      "reference_top1_accuracy": 0.99,
+      "ok": true,
+      "error": null
+    }
+  ]
+}

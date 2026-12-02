@@ -1,0 +1,932 @@
+{
+  "session_churn": {
+    "mnist": {
+      "native/natural": {
+        "runs": 5,
+        "cycles": 100,
+        "runtime_rss_mb": 59.203125,
+        "released_rss_mb_cycle_1": 72.796875,
+        "released_rss_mb_cycle_mid": 73.28125,
+        "released_rss_mb_cycle_last": 73.484375,
+        "late_slope_mb_per_cycle": 0.005450930372148325,
+        "verdict": "B: flat",
+        "loaded_rss_mb_cycle_last": 73.484375,
+        "wasm_memory_mb_cycle_1": null,
+        "wasm_memory_mb_cycle_last": null,
+        "heap_used_mb_cycle_last": 5.210174560546875,
+        "external_mb_cycle_last": 1.7801790237426758,
+        "session_create_ms_cycle_1": 13.650667,
+        "session_create_ms_later": 0.686417,
+        "release_ms": 0.0668335
+      },
+      "native/manual": {
+        "runs": 5,
+        "cycles": 100,
+        "runtime_rss_mb": 59.359375,
+        "released_rss_mb_cycle_1": 73.53125,
+        "released_rss_mb_cycle_mid": 75.25,
+        "released_rss_mb_cycle_last": 75.65625,
+        "late_slope_mb_per_cycle": 0.003623499399759467,
+        "verdict": "B: flat",
+        "loaded_rss_mb_cycle_last": 75.65625,
+        "wasm_memory_mb_cycle_1": null,
+        "wasm_memory_mb_cycle_last": null,
+        "heap_used_mb_cycle_last": 4.626319885253906,
+        "external_mb_cycle_last": 1.7793254852294922,
+        "session_create_ms_cycle_1": 13.565167,
+        "session_create_ms_later": 0.82425,
+        "release_ms": 0.072959
+      },
+      "wasm/natural": {
+        "runs": 5,
+        "cycles": 100,
+        "runtime_rss_mb": 47.03125,
+        "released_rss_mb_cycle_1": 124.265625,
+        "released_rss_mb_cycle_mid": 180.40625,
+        "released_rss_mb_cycle_last": 209.96875,
+        "late_slope_mb_per_cycle": 0.4478765006002396,
+        "verdict": "A: still growing",
+        "loaded_rss_mb_cycle_last": 209.75,
+        "wasm_memory_mb_cycle_1": 16.0,
+        "wasm_memory_mb_cycle_last": 16.0,
+        "heap_used_mb_cycle_last": 7.5231781005859375,
+        "external_mb_cycle_last": 1.7906513214111328,
+        "session_create_ms_cycle_1": 108.817625,
+        "session_create_ms_later": 0.805083,
+        "release_ms": 0.0521665
+      },
+      "wasm/manual": {
+        "runs": 5,
+        "cycles": 100,
+        "runtime_rss_mb": 47.828125,
+        "released_rss_mb_cycle_1": 127.46875,
+        "released_rss_mb_cycle_mid": 210.96875,
+        "released_rss_mb_cycle_last": 213.453125,
+        "late_slope_mb_per_cycle": -0.0008545918367364791,
+        "verdict": "B: grew, then plateau",
+        "loaded_rss_mb_cycle_last": 213.453125,
+        "wasm_memory_mb_cycle_1": 16.0,
+        "wasm_memory_mb_cycle_last": 16.0,
+        "heap_used_mb_cycle_last": 5.9740447998046875,
+        "external_mb_cycle_last": 1.7876996994018555,
+        "session_create_ms_cycle_1": 109.670667,
+        "session_create_ms_later": 0.969083,
+        "release_ms": 0.062854
+      }
+    },
+    "mobilenetv2": {
+      "native/natural": {
+        "runs": 5,
+        "cycles": 100,
+        "runtime_rss_mb": 58.96875,
+        "released_rss_mb_cycle_1": 136.875,
+        "released_rss_mb_cycle_mid": 287.953125,
+        "released_rss_mb_cycle_last": 323.015625,
+        "late_slope_mb_per_cycle": 0.36863790516206374,
+        "verdict": "A: still growing",
+        "loaded_rss_mb_cycle_last": 323.015625,
+        "wasm_memory_mb_cycle_1": null,
+        "wasm_memory_mb_cycle_last": null,
+        "heap_used_mb_cycle_last": 5.2017669677734375,
+        "external_mb_cycle_last": 15.992280006408691,
+        "session_create_ms_cycle_1": 27.464333,
+        "session_create_ms_later": 12.663,
+        "release_ms": 1.2215
+      },
+      "native/manual": {
+        "runs": 5,
+        "cycles": 100,
+        "runtime_rss_mb": 59.640625,
+        "released_rss_mb_cycle_1": 137.828125,
+        "released_rss_mb_cycle_mid": 302.8125,
+        "released_rss_mb_cycle_last": 335.53125,
+        "late_slope_mb_per_cycle": 0.5471947779111628,
+        "verdict": "A: still growing",
+        "loaded_rss_mb_cycle_last": 335.53125,
+        "wasm_memory_mb_cycle_1": null,
+        "wasm_memory_mb_cycle_last": null,
+        "heap_used_mb_cycle_last": 4.626319885253906,
+        "external_mb_cycle_last": 15.91215705871582,
+        "session_create_ms_cycle_1": 26.464041,
+        "session_create_ms_later": 12.708833,
+        "release_ms": 1.1771045
+      },
+      "wasm/natural": {
+        "runs": 5,
+        "cycles": 100,
+        "runtime_rss_mb": 46.6875,
+        "released_rss_mb_cycle_1": 213.140625,
+        "released_rss_mb_cycle_mid": 274.40625,
+        "released_rss_mb_cycle_last": 275.21875,
+        "late_slope_mb_per_cycle": 0.0101009903961561,
+        "verdict": "B: grew, then plateau",
+        "loaded_rss_mb_cycle_last": 275.21875,
+        "wasm_memory_mb_cycle_1": 65.25,
+        "wasm_memory_mb_cycle_last": 65.25,
+        "heap_used_mb_cycle_last": 7.5548858642578125,
+        "external_mb_cycle_last": 16.099836349487305,
+        "session_create_ms_cycle_1": 125.882041,
+        "session_create_ms_later": 9.722958,
+        "release_ms": 0.49502100000000004
+      },
+      "wasm/manual": {
+        "runs": 5,
+        "cycles": 100,
+        "runtime_rss_mb": 47.453125,
+        "released_rss_mb_cycle_1": 214.265625,
+        "released_rss_mb_cycle_mid": 272.03125,
+        "released_rss_mb_cycle_last": 272.5,
+        "late_slope_mb_per_cycle": 0.00829381752700987,
+        "verdict": "B: grew, then plateau",
+        "loaded_rss_mb_cycle_last": 272.5,
+        "wasm_memory_mb_cycle_1": 65.25,
+        "wasm_memory_mb_cycle_last": 65.25,
+        "heap_used_mb_cycle_last": 5.9747161865234375,
+        "external_mb_cycle_last": 15.920531272888184,
+        "session_create_ms_cycle_1": 124.760125,
+        "session_create_ms_later": 9.759833,
+        "release_ms": 0.5236875
+      }
+    },
+    "resnet50": {
+      "native/natural": {
+        "runs": 5,
+        "cycles": 100,
+        "runtime_rss_mb": 59.21875,
+        "released_rss_mb_cycle_1": 483.71875,
+        "released_rss_mb_cycle_mid": 906.421875,
+        "released_rss_mb_cycle_last": 949.171875,
+        "late_slope_mb_per_cycle": 1.5640084033613404,
+        "verdict": "A: still growing",
+        "loaded_rss_mb_cycle_last": 949.15625,
+        "wasm_memory_mb_cycle_1": null,
+        "wasm_memory_mb_cycle_last": null,
+        "heap_used_mb_cycle_last": 5.256134033203125,
+        "external_mb_cycle_last": 100.19751644134521,
+        "session_create_ms_cycle_1": 77.849459,
+        "session_create_ms_later": 60.530875,
+        "release_ms": 4.926146
+      },
+      "native/manual": {
+        "runs": 5,
+        "cycles": 100,
+        "runtime_rss_mb": 59.4375,
+        "released_rss_mb_cycle_1": 488.84375,
+        "released_rss_mb_cycle_mid": 906.03125,
+        "released_rss_mb_cycle_last": 946.046875,
+        "late_slope_mb_per_cycle": 1.9677852641056366,
+        "verdict": "A: still growing",
+        "loaded_rss_mb_cycle_last": 946.046875,
+        "wasm_memory_mb_cycle_1": null,
+        "wasm_memory_mb_cycle_last": null,
+        "heap_used_mb_cycle_last": 4.626304626464844,
+        "external_mb_cycle_last": 100.02206039428711,
+        "session_create_ms_cycle_1": 70.225792,
+        "session_create_ms_later": 58.520834,
+        "release_ms": 4.8257705
+      },
+      "wasm/natural": {
+        "runs": 5,
+        "cycles": 100,
+        "runtime_rss_mb": 46.515625,
+        "released_rss_mb_cycle_1": 580.609375,
+        "released_rss_mb_cycle_mid": 600.640625,
+        "released_rss_mb_cycle_last": 602.71875,
+        "late_slope_mb_per_cycle": 0.03416626650660112,
+        "verdict": "B: flat",
+        "loaded_rss_mb_cycle_last": 602.71875,
+        "wasm_memory_mb_cycle_1": 316.5,
+        "wasm_memory_mb_cycle_last": 316.5,
+        "heap_used_mb_cycle_last": 6.8679656982421875,
+        "external_mb_cycle_last": 110.84341621398926,
+        "session_create_ms_cycle_1": 185.910041,
+        "session_create_ms_later": 29.759875,
+        "release_ms": 0.5499375
+      },
+      "wasm/manual": {
+        "runs": 5,
+        "cycles": 100,
+        "runtime_rss_mb": 47.671875,
+        "released_rss_mb_cycle_1": 579.734375,
+        "released_rss_mb_cycle_mid": 610.71875,
+        "released_rss_mb_cycle_last": 611.09375,
+        "late_slope_mb_per_cycle": 0.010326680672262736,
+        "verdict": "B: flat",
+        "loaded_rss_mb_cycle_last": 611.09375,
+        "wasm_memory_mb_cycle_1": 316.5,
+        "wasm_memory_mb_cycle_last": 316.5,
+        "heap_used_mb_cycle_last": 5.975608825683594,
+        "external_mb_cycle_last": 100.03043460845947,
+        "session_create_ms_cycle_1": 187.820042,
+        "session_create_ms_later": 30.2875,
+        "release_ms": 0.5652705
+      }
+    }
+  },
+  "model_switch": {
+    "stages": {
+      "native/natural": {
+        "A": [
+          {
+            "stage": 1,
+            "model": "mnist",
+            "runs": 20,
+            "model_read_ms": 0.0483545,
+            "session_create_ms": 13.502500000000001,
+            "mean_inference_ms": 0.12809365,
+            "stage_peak_rss_mb": 71.90625,
+            "released_rss_mb": 71.953125,
+            "idle_rss_mb": 72.03125,
+            "idle_wasm_memory_mb": null
+          },
+          {
+            "stage": 2,
+            "model": "mobilenetv2",
+            "runs": 20,
+            "model_read_ms": 8.745646,
+            "session_create_ms": 24.655250000000002,
+            "mean_inference_ms": 18.7795145,
+            "stage_peak_rss_mb": 131.8515625,
+            "released_rss_mb": 131.8671875,
+            "idle_rss_mb": 131.8671875,
+            "idle_wasm_memory_mb": null
+          },
+          {
+            "stage": 3,
+            "model": "resnet50",
+            "runs": 20,
+            "model_read_ms": 41.360437000000005,
+            "session_create_ms": 60.966396,
+            "mean_inference_ms": 98.69105005,
+            "stage_peak_rss_mb": 502.015625,
+            "released_rss_mb": 502.03125,
+            "idle_rss_mb": 502.03125,
+            "idle_wasm_memory_mb": null
+          }
+        ],
+        "B": [
+          {
+            "stage": 1,
+            "model": "resnet50",
+            "runs": 20,
+            "model_read_ms": 14.440250500000001,
+            "session_create_ms": 65.62825000000001,
+            "mean_inference_ms": 99.2173541,
+            "stage_peak_rss_mb": 477.9765625,
+            "released_rss_mb": 478.0234375,
+            "idle_rss_mb": 478.0859375,
+            "idle_wasm_memory_mb": null
+          },
+          {
+            "stage": 2,
+            "model": "mobilenetv2",
+            "runs": 20,
+            "model_read_ms": 8.3756255,
+            "session_create_ms": 27.446896,
+            "mean_inference_ms": 18.6859104,
+            "stage_peak_rss_mb": 500.84375,
+            "released_rss_mb": 500.8515625,
+            "idle_rss_mb": 500.8671875,
+            "idle_wasm_memory_mb": null
+          },
+          {
+            "stage": 3,
+            "model": "mnist",
+            "runs": 20,
+            "model_read_ms": 0.8076875,
+            "session_create_ms": 4.5311875,
+            "mean_inference_ms": 0.19255835,
+            "stage_peak_rss_mb": 501.078125,
+            "released_rss_mb": 501.0859375,
+            "idle_rss_mb": 501.0859375,
+            "idle_wasm_memory_mb": null
+          }
+        ],
+        "C": [
+          {
+            "stage": 1,
+            "model": "mnist",
+            "runs": 20,
+            "model_read_ms": 0.0491875,
+            "session_create_ms": 13.6386045,
+            "mean_inference_ms": 0.1277374,
+            "stage_peak_rss_mb": 72.078125,
+            "released_rss_mb": 72.125,
+            "idle_rss_mb": 72.1953125,
+            "idle_wasm_memory_mb": null
+          },
+          {
+            "stage": 2,
+            "model": "resnet50",
+            "runs": 20,
+            "model_read_ms": 39.722562999999994,
+            "session_create_ms": 64.303833,
+            "mean_inference_ms": 99.0763791,
+            "stage_peak_rss_mb": 480.859375,
+            "released_rss_mb": 480.8671875,
+            "idle_rss_mb": 480.8828125,
+            "idle_wasm_memory_mb": null
+          },
+          {
+            "stage": 3,
+            "model": "mnist",
+            "runs": 20,
+            "model_read_ms": 0.8723955,
+            "session_create_ms": 3.880688,
+            "mean_inference_ms": 0.1903397,
+            "stage_peak_rss_mb": 481.140625,
+            "released_rss_mb": 481.140625,
+            "idle_rss_mb": 481.140625,
+            "idle_wasm_memory_mb": null
+          }
+        ],
+        "D": [
+          {
+            "stage": 1,
+            "model": "mnist",
+            "runs": 20,
+            "model_read_ms": 0.047271,
+            "session_create_ms": 13.556833000000001,
+            "mean_inference_ms": 0.12675015,
+            "stage_peak_rss_mb": 72.1328125,
+            "released_rss_mb": 72.1796875,
+            "idle_rss_mb": 72.25,
+            "idle_wasm_memory_mb": null
+          },
+          {
+            "stage": 2,
+            "model": "mnist",
+            "runs": 20,
+            "model_read_ms": 1.2348545,
+            "session_create_ms": 4.0046875,
+            "mean_inference_ms": 0.20830625,
+            "stage_peak_rss_mb": 72.640625,
+            "released_rss_mb": 72.640625,
+            "idle_rss_mb": 72.640625,
+            "idle_wasm_memory_mb": null
+          },
+          {
+            "stage": 3,
+            "model": "mnist",
+            "runs": 20,
+            "model_read_ms": 0.7773749999999999,
+            "session_create_ms": 4.342167,
+            "mean_inference_ms": 0.19894155,
+            "stage_peak_rss_mb": 72.8984375,
+            "released_rss_mb": 72.8984375,
+            "idle_rss_mb": 72.8984375,
+            "idle_wasm_memory_mb": null
+          }
+        ]
+      },
+      "native/manual": {
+        "A": [
+          {
+            "stage": 1,
+            "model": "mnist",
+            "runs": 20,
+            "model_read_ms": 0.0477705,
+            "session_create_ms": 13.430375,
+            "mean_inference_ms": 0.1258187,
+            "stage_peak_rss_mb": 72.5078125,
+            "released_rss_mb": 73.078125,
+            "idle_rss_mb": 73.1640625,
+            "idle_wasm_memory_mb": null
+          },
+          {
+            "stage": 2,
+            "model": "mobilenetv2",
+            "runs": 20,
+            "model_read_ms": 8.953145500000002,
+            "session_create_ms": 24.239209000000002,
+            "mean_inference_ms": 18.920847950000002,
+            "stage_peak_rss_mb": 132.359375,
+            "released_rss_mb": 132.4765625,
+            "idle_rss_mb": 132.4765625,
+            "idle_wasm_memory_mb": null
+          },
+          {
+            "stage": 3,
+            "model": "resnet50",
+            "runs": 20,
+            "model_read_ms": 41.296854499999995,
+            "session_create_ms": 63.091271,
+            "mean_inference_ms": 99.19891245,
+            "stage_peak_rss_mb": 501.5625,
+            "released_rss_mb": 501.671875,
+            "idle_rss_mb": 501.671875,
+            "idle_wasm_memory_mb": null
+          }
+        ],
+        "B": [
+          {
+            "stage": 1,
+            "model": "resnet50",
+            "runs": 20,
+            "model_read_ms": 14.351812500000001,
+            "session_create_ms": 63.61247899999999,
+            "mean_inference_ms": 99.5996936,
+            "stage_peak_rss_mb": 478.046875,
+            "released_rss_mb": 478.25,
+            "idle_rss_mb": 478.296875,
+            "idle_wasm_memory_mb": null
+          },
+          {
+            "stage": 2,
+            "model": "mobilenetv2",
+            "runs": 20,
+            "model_read_ms": 8.53225,
+            "session_create_ms": 29.6148335,
+            "mean_inference_ms": 18.6483729,
+            "stage_peak_rss_mb": 494.6015625,
+            "released_rss_mb": 494.6171875,
+            "idle_rss_mb": 494.640625,
+            "idle_wasm_memory_mb": null
+          },
+          {
+            "stage": 3,
+            "model": "mnist",
+            "runs": 20,
+            "model_read_ms": 0.807625,
+            "session_create_ms": 4.306584,
+            "mean_inference_ms": 0.19563965,
+            "stage_peak_rss_mb": 494.953125,
+            "released_rss_mb": 494.9765625,
+            "idle_rss_mb": 494.9765625,
+            "idle_wasm_memory_mb": null
+          }
+        ],
+        "C": [
+          {
+            "stage": 1,
+            "model": "mnist",
+            "runs": 20,
+            "model_read_ms": 0.0506665,
+            "session_create_ms": 13.7382505,
+            "mean_inference_ms": 0.1286166,
+            "stage_peak_rss_mb": 72.8515625,
+            "released_rss_mb": 73.40625,
+            "idle_rss_mb": 73.453125,
+            "idle_wasm_memory_mb": null
+          },
+          {
+            "stage": 2,
+            "model": "resnet50",
+            "runs": 20,
+            "model_read_ms": 40.3982295,
+            "session_create_ms": 63.489020499999995,
+            "mean_inference_ms": 98.7968125,
+            "stage_peak_rss_mb": 477.6640625,
+            "released_rss_mb": 477.7578125,
+            "idle_rss_mb": 477.7578125,
+            "idle_wasm_memory_mb": null
+          },
+          {
+            "stage": 3,
+            "model": "mnist",
+            "runs": 20,
+            "model_read_ms": 0.8978745,
+            "session_create_ms": 4.401458,
+            "mean_inference_ms": 0.21333735,
+            "stage_peak_rss_mb": 477.9296875,
+            "released_rss_mb": 478.0390625,
+            "idle_rss_mb": 478.0546875,
+            "idle_wasm_memory_mb": null
+          }
+        ],
+        "D": [
+          {
+            "stage": 1,
+            "model": "mnist",
+            "runs": 20,
+            "model_read_ms": 0.0483545,
+            "session_create_ms": 13.535646,
+            "mean_inference_ms": 0.1267042,
+            "stage_peak_rss_mb": 73.0078125,
+            "released_rss_mb": 73.4921875,
+            "idle_rss_mb": 73.53125,
+            "idle_wasm_memory_mb": null
+          },
+          {
+            "stage": 2,
+            "model": "mnist",
+            "runs": 20,
+            "model_read_ms": 1.2445624999999998,
+            "session_create_ms": 4.0647705,
+            "mean_inference_ms": 0.18359585,
+            "stage_peak_rss_mb": 73.796875,
+            "released_rss_mb": 73.8984375,
+            "idle_rss_mb": 73.9296875,
+            "idle_wasm_memory_mb": null
+          },
+          {
+            "stage": 3,
+            "model": "mnist",
+            "runs": 20,
+            "model_read_ms": 0.7580005,
+            "session_create_ms": 4.4498125,
+            "mean_inference_ms": 0.19366055,
+            "stage_peak_rss_mb": 74.1875,
+            "released_rss_mb": 74.25,
+            "idle_rss_mb": 74.25,
+            "idle_wasm_memory_mb": null
+          }
+        ]
+      },
+      "wasm/natural": {
+        "A": [
+          {
+            "stage": 1,
+            "model": "mnist",
+            "runs": 20,
+            "model_read_ms": 0.0334585,
+            "session_create_ms": 104.08462499999999,
+            "mean_inference_ms": 0.7380563,
+            "stage_peak_rss_mb": 122.6875,
+            "released_rss_mb": 122.7734375,
+            "idle_rss_mb": 122.8359375,
+            "idle_wasm_memory_mb": 16.0
+          },
+          {
+            "stage": 2,
+            "model": "mobilenetv2",
+            "runs": 20,
+            "model_read_ms": 8.502416,
+            "session_create_ms": 31.2539375,
+            "mean_inference_ms": 34.5480167,
+            "stage_peak_rss_mb": 221.0,
+            "released_rss_mb": 221.0,
+            "idle_rss_mb": 221.015625,
+            "idle_wasm_memory_mb": 56.125
+          },
+          {
+            "stage": 3,
+            "model": "resnet50",
+            "runs": 20,
+            "model_read_ms": 40.8626875,
+            "session_create_ms": 65.8266665,
+            "mean_inference_ms": 236.38695615,
+            "stage_peak_rss_mb": 607.859375,
+            "released_rss_mb": 606.328125,
+            "idle_rss_mb": 606.328125,
+            "idle_wasm_memory_mb": 318.625
+          }
+        ],
+        "B": [
+          {
+            "stage": 1,
+            "model": "resnet50",
+            "runs": 20,
+            "model_read_ms": 14.086999500000001,
+            "session_create_ms": 176.83937450000002,
+            "mean_inference_ms": 235.9700562,
+            "stage_peak_rss_mb": 579.9140625,
+            "released_rss_mb": 578.890625,
+            "idle_rss_mb": 578.9375,
+            "idle_wasm_memory_mb": 316.5
+          },
+          {
+            "stage": 2,
+            "model": "mobilenetv2",
+            "runs": 20,
+            "model_read_ms": 8.2658335,
+            "session_create_ms": 19.857792,
+            "mean_inference_ms": 34.5131667,
+            "stage_peak_rss_mb": 593.375,
+            "released_rss_mb": 593.375,
+            "idle_rss_mb": 593.390625,
+            "idle_wasm_memory_mb": 316.5
+          },
+          {
+            "stage": 3,
+            "model": "mnist",
+            "runs": 20,
+            "model_read_ms": 0.755479,
+            "session_create_ms": 7.4658755,
+            "mean_inference_ms": 0.40418529999999997,
+            "stage_peak_rss_mb": 593.515625,
+            "released_rss_mb": 593.515625,
+            "idle_rss_mb": 593.53125,
+            "idle_wasm_memory_mb": 316.5
+          }
+        ],
+        "C": [
+          {
+            "stage": 1,
+            "model": "mnist",
+            "runs": 20,
+            "model_read_ms": 0.032208,
+            "session_create_ms": 103.1740835,
+            "mean_inference_ms": 0.73345215,
+            "stage_peak_rss_mb": 123.375,
+            "released_rss_mb": 123.4609375,
+            "idle_rss_mb": 123.515625,
+            "idle_wasm_memory_mb": 16.0
+          },
+          {
+            "stage": 2,
+            "model": "resnet50",
+            "runs": 20,
+            "model_read_ms": 41.730416500000004,
+            "session_create_ms": 76.76879199999999,
+            "mean_inference_ms": 236.70155004999998,
+            "stage_peak_rss_mb": 584.390625,
+            "released_rss_mb": 583.8828125,
+            "idle_rss_mb": 583.8828125,
+            "idle_wasm_memory_mb": 318.625
+          },
+          {
+            "stage": 3,
+            "model": "mnist",
+            "runs": 20,
+            "model_read_ms": 0.7216454999999999,
+            "session_create_ms": 5.0345415,
+            "mean_inference_ms": 0.30692495,
+            "stage_peak_rss_mb": 583.984375,
+            "released_rss_mb": 583.984375,
+            "idle_rss_mb": 583.984375,
+            "idle_wasm_memory_mb": 318.625
+          }
+        ],
+        "D": [
+          {
+            "stage": 1,
+            "model": "mnist",
+            "runs": 20,
+            "model_read_ms": 0.0313955,
+            "session_create_ms": 104.1739795,
+            "mean_inference_ms": 0.7398417500000001,
+            "stage_peak_rss_mb": 124.3515625,
+            "released_rss_mb": 124.4375,
+            "idle_rss_mb": 124.484375,
+            "idle_wasm_memory_mb": 16.0
+          },
+          {
+            "stage": 2,
+            "model": "mnist",
+            "runs": 20,
+            "model_read_ms": 0.7026665000000001,
+            "session_create_ms": 4.4690829999999995,
+            "mean_inference_ms": 0.3628647,
+            "stage_peak_rss_mb": 124.5390625,
+            "released_rss_mb": 124.5390625,
+            "idle_rss_mb": 124.6640625,
+            "idle_wasm_memory_mb": 16.0
+          },
+          {
+            "stage": 3,
+            "model": "mnist",
+            "runs": 20,
+            "model_read_ms": 1.2454795,
+            "session_create_ms": 4.9404585,
+            "mean_inference_ms": 0.29474775,
+            "stage_peak_rss_mb": 125.0,
+            "released_rss_mb": 125.015625,
+            "idle_rss_mb": 127.3984375,
+            "idle_wasm_memory_mb": 16.0
+          }
+        ]
+      },
+      "wasm/manual": {
+        "A": [
+          {
+            "stage": 1,
+            "model": "mnist",
+            "runs": 20,
+            "model_read_ms": 0.032583,
+            "session_create_ms": 105.60091650000001,
+            "mean_inference_ms": 0.7421937000000001,
+            "stage_peak_rss_mb": 122.859375,
+            "released_rss_mb": 123.84375,
+            "idle_rss_mb": 123.890625,
+            "idle_wasm_memory_mb": 16.0
+          },
+          {
+            "stage": 2,
+            "model": "mobilenetv2",
+            "runs": 20,
+            "model_read_ms": 8.367438,
+            "session_create_ms": 31.090479000000002,
+            "mean_inference_ms": 34.496591800000004,
+            "stage_peak_rss_mb": 219.390625,
+            "released_rss_mb": 218.703125,
+            "idle_rss_mb": 218.703125,
+            "idle_wasm_memory_mb": 56.125
+          },
+          {
+            "stage": 3,
+            "model": "resnet50",
+            "runs": 20,
+            "model_read_ms": 36.6738125,
+            "session_create_ms": 67.8050415,
+            "mean_inference_ms": 237.1061125,
+            "stage_peak_rss_mb": 601.3984375,
+            "released_rss_mb": 601.421875,
+            "idle_rss_mb": 601.421875,
+            "idle_wasm_memory_mb": 318.625
+          }
+        ],
+        "B": [
+          {
+            "stage": 1,
+            "model": "resnet50",
+            "runs": 20,
+            "model_read_ms": 13.9556665,
+            "session_create_ms": 178.277,
+            "mean_inference_ms": 235.9389478,
+            "stage_peak_rss_mb": 578.53125,
+            "released_rss_mb": 578.9765625,
+            "idle_rss_mb": 579.0,
+            "idle_wasm_memory_mb": 316.5
+          },
+          {
+            "stage": 2,
+            "model": "mobilenetv2",
+            "runs": 20,
+            "model_read_ms": 8.3753545,
+            "session_create_ms": 18.717479,
+            "mean_inference_ms": 34.3510646,
+            "stage_peak_rss_mb": 594.7734375,
+            "released_rss_mb": 594.859375,
+            "idle_rss_mb": 594.875,
+            "idle_wasm_memory_mb": 316.5
+          },
+          {
+            "stage": 3,
+            "model": "mnist",
+            "runs": 20,
+            "model_read_ms": 0.742521,
+            "session_create_ms": 7.3270205,
+            "mean_inference_ms": 0.39141475000000003,
+            "stage_peak_rss_mb": 595.09375,
+            "released_rss_mb": 595.1640625,
+            "idle_rss_mb": 595.1640625,
+            "idle_wasm_memory_mb": 316.5
+          }
+        ],
+        "C": [
+          {
+            "stage": 1,
+            "model": "mnist",
+            "runs": 20,
+            "model_read_ms": 0.030708,
+            "session_create_ms": 103.591417,
+            "mean_inference_ms": 0.7439583000000001,
+            "stage_peak_rss_mb": 123.1796875,
+            "released_rss_mb": 124.1640625,
+            "idle_rss_mb": 124.2265625,
+            "idle_wasm_memory_mb": 16.0
+          },
+          {
+            "stage": 2,
+            "model": "resnet50",
+            "runs": 20,
+            "model_read_ms": 39.0497915,
+            "session_create_ms": 77.41764599999999,
+            "mean_inference_ms": 235.50837504999998,
+            "stage_peak_rss_mb": 582.390625,
+            "released_rss_mb": 581.578125,
+            "idle_rss_mb": 581.59375,
+            "idle_wasm_memory_mb": 318.625
+          },
+          {
+            "stage": 3,
+            "model": "mnist",
+            "runs": 20,
+            "model_read_ms": 0.7928545,
+            "session_create_ms": 5.2209785,
+            "mean_inference_ms": 0.2800874,
+            "stage_peak_rss_mb": 581.90625,
+            "released_rss_mb": 582.296875,
+            "idle_rss_mb": 582.296875,
+            "idle_wasm_memory_mb": 318.625
+          }
+        ],
+        "D": [
+          {
+            "stage": 1,
+            "model": "mnist",
+            "runs": 20,
+            "model_read_ms": 0.0321665,
+            "session_create_ms": 104.371813,
+            "mean_inference_ms": 0.7396334,
+            "stage_peak_rss_mb": 122.8515625,
+            "released_rss_mb": 123.8515625,
+            "idle_rss_mb": 123.9140625,
+            "idle_wasm_memory_mb": 16.0
+          },
+          {
+            "stage": 2,
+            "model": "mnist",
+            "runs": 20,
+            "model_read_ms": 0.7032495,
+            "session_create_ms": 5.135521000000001,
+            "mean_inference_ms": 0.3784229,
+            "stage_peak_rss_mb": 124.03125,
+            "released_rss_mb": 124.53125,
+            "idle_rss_mb": 124.5625,
+            "idle_wasm_memory_mb": 16.0
+          },
+          {
+            "stage": 3,
+            "model": "mnist",
+            "runs": 20,
+            "model_read_ms": 1.296125,
+            "session_create_ms": 5.4995835,
+            "mean_inference_ms": 0.31332515,
+            "stage_peak_rss_mb": 124.921875,
+            "released_rss_mb": 125.8828125,
+            "idle_rss_mb": 126.203125,
+            "idle_wasm_memory_mb": 16.0
+          }
+        ]
+      }
+    },
+    "c_vs_d": {
+      "native/natural": {
+        "runs_c": 20,
+        "runs_d": 20,
+        "idle_rss_mb_c": 481.140625,
+        "idle_rss_mb_d": 72.8984375,
+        "c_range_mb": [
+          467.53125,
+          510.171875
+        ],
+        "d_range_mb": [
+          72.0,
+          73.953125
+        ],
+        "difference_mb": 408.2421875,
+        "difference_ci95_mb": [
+          402.96875,
+          413.1798828125
+        ],
+        "ratio": 6.600150037509377,
+        "ranges_overlap": false
+      },
+      "native/manual": {
+        "runs_c": 20,
+        "runs_d": 20,
+        "idle_rss_mb_c": 478.0546875,
+        "idle_rss_mb_d": 74.25,
+        "c_range_mb": [
+          469.578125,
+          505.359375
+        ],
+        "d_range_mb": [
+          73.203125,
+          76.9375
+        ],
+        "difference_mb": 403.8046875,
+        "difference_ci95_mb": [
+          399.90625,
+          407.5234375
+        ],
+        "ratio": 6.43844696969697,
+        "ranges_overlap": false
+      },
+      "wasm/natural": {
+        "runs_c": 20,
+        "runs_d": 20,
+        "idle_rss_mb_c": 583.984375,
+        "idle_rss_mb_d": 127.3984375,
+        "c_range_mb": [
+          566.546875,
+          609.609375
+        ],
+        "d_range_mb": [
+          120.5,
+          131.453125
+        ],
+        "difference_mb": 456.5859375,
+        "difference_ci95_mb": [
+          454.2890625,
+          460.1328125
+        ],
+        "ratio": 4.58392101551481,
+        "ranges_overlap": false
+      },
+      "wasm/manual": {
+        "runs_c": 20,
+        "runs_d": 20,
+        "idle_rss_mb_c": 582.296875,
+        "idle_rss_mb_d": 126.203125,
+        "c_range_mb": [
+          564.265625,
+          602.296875
+        ],
+        "d_range_mb": [
+          123.5,
+          133.0
+        ],
+        "difference_mb": 456.09375,
+        "difference_ci95_mb": [
+          449.6322265625,
+          458.875
+        ],
+        "ratio": 4.613965581280178,
+        "ranges_overlap": false
+      }
+    }
+  }
+}

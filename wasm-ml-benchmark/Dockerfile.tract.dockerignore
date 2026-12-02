@@ -1,0 +1,10 @@
+node_modules
+.venv
+results
+results-linux
+dist
+datasets/_raw
+rust/tract-infer
+rust/dist/*.wasm
+rust/dist/*.cwasm
+**/*.part

@@ -1,0 +1,207 @@
+{
+  "correctness": {
+    "runs_total": 200,
+    "runs_failed": 0,
+    "runs_checked": 200,
+    "min_top1_agreement": 1.0,
+    "max_output_abs_diff": 1.442432404e-05
+  },
+  "cold_start": {
+    "mnist": {
+      "G1": {
+        "startup_time": 22.8640635,
+        "import_time": 13.6693435,
+        "model_read_time": 0.0329135,
+        "session_create_time": 12.550181,
+        "first_inference_time": 0.3920095,
+        "cold_total": 49.508511,
+        "runs": 10
+      },
+      "G2": {
+        "startup_time": 22.349127,
+        "import_time": 9.7276665,
+        "model_read_time": 0.02079,
+        "session_create_time": 187.634005,
+        "first_inference_time": 7.7381465,
+        "cold_total": 227.469735,
+        "runs": 10
+      },
+      "G3": {
+        "startup_time": 122.0453735,
+        "import_time": 13.885349999999999,
+        "model_read_time": 0.043892,
+        "session_create_time": 12.668928000000001,
+        "first_inference_time": 0.370737,
+        "cold_total": 149.01428049999998,
+        "runs": 10
+      },
+      "G4": {
+        "startup_time": 122.67039349999999,
+        "import_time": 9.613892,
+        "model_read_time": 0.0338095,
+        "session_create_time": 189.0881665,
+        "first_inference_time": 7.740856,
+        "cold_total": 329.1471175,
+        "runs": 10
+      }
+    },
+    "mobilenetv2": {
+      "G1": {
+        "startup_time": 21.970213,
+        "import_time": 13.6874955,
+        "model_read_time": 4.7367865,
+        "session_create_time": 33.3711325,
+        "first_inference_time": 26.32444,
+        "cold_total": 100.09006749999999,
+        "runs": 10
+      },
+      "G2": {
+        "startup_time": 23.0763365,
+        "import_time": 9.653174499999999,
+        "model_read_time": 4.4763335,
+        "session_create_time": 216.0329805,
+        "first_inference_time": 65.734892,
+        "cold_total": 318.973717,
+        "runs": 10
+      },
+      "G3": {
+        "startup_time": 119.32450499999999,
+        "import_time": 13.888956,
+        "model_read_time": 4.7454325,
+        "session_create_time": 32.8078115,
+        "first_inference_time": 26.218818,
+        "cold_total": 196.985523,
+        "runs": 10
+      },
+      "G4": {
+        "startup_time": 122.993511,
+        "import_time": 9.686927,
+        "model_read_time": 4.4289465,
+        "session_create_time": 214.17785350000003,
+        "first_inference_time": 68.773742,
+        "cold_total": 420.06098,
+        "runs": 10
+      }
+    },
+    "resnet50": {
+      "G1": {
+        "startup_time": 23.103707999999997,
+        "import_time": 13.667315,
+        "model_read_time": 32.9097315,
+        "session_create_time": 118.26015899999999,
+        "first_inference_time": 133.31303250000002,
+        "cold_total": 321.25394600000004,
+        "runs": 10
+      },
+      "G2": {
+        "startup_time": 22.0037125,
+        "import_time": 9.8250375,
+        "model_read_time": 32.5597495,
+        "session_create_time": 308.2188205,
+        "first_inference_time": 339.697007,
+        "cold_total": 712.304327,
+        "runs": 10
+      },
+      "G3": {
+        "startup_time": 125.6481785,
+        "import_time": 14.0925945,
+        "model_read_time": 33.5701205,
+        "session_create_time": 114.684799,
+        "first_inference_time": 133.461356,
+        "cold_total": 421.45704850000004,
+        "runs": 10
+      },
+      "G4": {
+        "startup_time": 121.10281850000001,
+        "import_time": 9.59013,
+        "model_read_time": 32.004198,
+        "session_create_time": 310.40042300000005,
+        "first_inference_time": 338.980153,
+        "cold_total": 812.0777225,
+        "runs": 10
+      }
+    }
+  },
+  "latency": {},
+  "peak_memory": {
+    "mnist": {
+      "G1": {
+        "peak_rss_mb": 78.9609375,
+        "peak_cgroup_mb": null,
+        "released_rss_mb": 78.74609375,
+        "memory_time_mb_s": 1.6746827105
+      },
+      "G2": {
+        "peak_rss_mb": 131.228515625,
+        "peak_cgroup_mb": null,
+        "released_rss_mb": 130.578125,
+        "memory_time_mb_s": 19.31051547
+      },
+      "G3": {
+        "peak_rss_mb": 78.462890625,
+        "peak_cgroup_mb": 23.95703125,
+        "released_rss_mb": 78.255859375,
+        "memory_time_mb_s": 1.86358843
+      },
+      "G4": {
+        "peak_rss_mb": 130.322265625,
+        "peak_cgroup_mb": 87.755859375,
+        "released_rss_mb": 129.947265625,
+        "memory_time_mb_s": 18.719217925000002
+      }
+    },
+    "mobilenetv2": {
+      "G1": {
+        "peak_rss_mb": 126.2578125,
+        "peak_cgroup_mb": null,
+        "released_rss_mb": 106.98828125,
+        "memory_time_mb_s": 7.7076644245
+      },
+      "G2": {
+        "peak_rss_mb": 232.78515625,
+        "peak_cgroup_mb": null,
+        "released_rss_mb": 224.703125,
+        "memory_time_mb_s": 120.62136458
+      },
+      "G3": {
+        "peak_rss_mb": 126.0859375,
+        "peak_cgroup_mb": 71.81640625,
+        "released_rss_mb": 106.544921875,
+        "memory_time_mb_s": 27.979971805
+      },
+      "G4": {
+        "peak_rss_mb": 233.18359375,
+        "peak_cgroup_mb": 190.53515625,
+        "released_rss_mb": 232.81640625,
+        "memory_time_mb_s": 44.97574576
+      }
+    },
+    "resnet50": {
+      "G1": {
+        "peak_rss_mb": 366.939453125,
+        "peak_cgroup_mb": null,
+        "released_rss_mb": 202.2109375,
+        "memory_time_mb_s": 76.799616765
+      },
+      "G2": {
+        "peak_rss_mb": 623.166015625,
+        "peak_cgroup_mb": null,
+        "released_rss_mb": 588.396484375,
+        "memory_time_mb_s": 1551.4314415
+      },
+      "G3": {
+        "peak_rss_mb": 366.5546875,
+        "peak_cgroup_mb": 313.669921875,
+        "released_rss_mb": 253.068359375,
+        "memory_time_mb_s": 388.07236954999996
+      },
+      "G4": {
+        "peak_rss_mb": 621.283203125,
+        "peak_cgroup_mb": 579.88671875,
+        "released_rss_mb": 588.724609375,
+        "memory_time_mb_s": 305.05415015
+      }
+    }
+  },
+  "memory_lifecycle": {}
+}

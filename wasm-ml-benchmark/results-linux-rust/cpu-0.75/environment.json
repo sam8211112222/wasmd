@@ -1,0 +1,116 @@
+{
+  "generated_at": "2026-11-26T03:05:55.547Z",
+  "host": {
+    "platform": "linux",
+    "arch": "arm64",
+    "os_release": "6.8.0-147-generic",
+    "os_version": "#147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:39:52 UTC 2026",
+    "cpu_model": "unknown",
+    "cpu_count": 4,
+    "total_memory": 8307032064
+  },
+  "node": "v22.23.5",
+  "packages": {
+    "onnxruntime-node": "1.22.0",
+    "onnxruntime-web": "1.22.0"
+  },
+  "rust": {
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "wasmtime": "wasmtime 51.0.0 (32656dc48 2026-11-20)",
+    "tract": "version = \"0.21.20\"",
+    "wasm_target": "wasm32-wasip1, +simd128, precompiled with wasmtime compile"
+  },
+  "docker": {
+    "image": "wasm-ml-benchmark:bundled",
+    "model_storage": "image",
+    "client_server": "29.1.3 / 29.1.3",
+    "server_os": "Ubuntu 24.04.5 LTS / 6.8.0-147-generic / aarch64",
+    "container_node": "v22.23.5"
+  },
+  "settings": {
+    "threads": 1,
+    "batch_size": 1,
+    "graph_optimization_level": "all",
+    "cpuset": null,
+    "cpu_limit": 0.75
+  },
+  "models": [
+    {
+      "name": "mnist",
+      "file": "mnist.onnx",
+      "bytes": 26454,
+      "sha256": "2f06e72de813a8635c9bc0397ac447a601bdbfa7df4bebc278723b958831c9bf"
+    },
+    {
+      "name": "squeezenet",
+      "file": "squeezenet.onnx",
+      "bytes": 4956208,
+      "sha256": "1eeff551a67ae8d565ca33b572fc4b66e3ef357b0eb2863bb9ff47a918cc4088"
+    },
+    {
+      "name": "lcnet_050",
+      "file": "lcnet_050.onnx",
+      "bytes": 7530215,
+      "sha256": "71378bff4799139ecb2c26119d52310a705a1efb474aa299a83822eb4ef2c547"
+    },
+    {
+      "name": "lcnet_100",
+      "file": "lcnet_100.onnx",
+      "bytes": 11811084,
+      "sha256": "46d0bfe38a99bb6c21b1ebeb4f8e6dc0814e6306cbf7f2d35baaeeda8885a9b9"
+    },
+    {
+      "name": "mobilenetv3_small_075",
+      "file": "mobilenetv3_small_075.onnx",
+      "bytes": 8179614,
+      "sha256": "ef7b5191b3e2586c409ddcfbfef42a6434a9ac885608b8d16e9c767c518f1c31"
+    },
+    {
+      "name": "mobilenetv2_050",
+      "file": "mobilenetv2_050.onnx",
+      "bytes": 7875877,
+      "sha256": "192f09d45d96c3a4ca8ea271613e2b48c37ac15a93396fde3a4d7b2ea0aad36b"
+    },
+    {
+      "name": "shufflenet_v2_x0_5",
+      "file": "shufflenet_v2_x0_5.onnx",
+      "bytes": 5514098,
+      "sha256": "65f53728e2c7e9537e8911d34bece2932f281f3b816e713c35617130770cdeda"
+    },
+    {
+      "name": "mnasnet_small",
+      "file": "mnasnet_small.onnx",
+      "bytes": 8125026,
+      "sha256": "1108c2661684278344e1db102460861dc77a0f2be91715a87c0975cd36865d71"
+    },
+    {
+      "name": "tinynet_e",
+      "file": "tinynet_e.onnx",
+      "bytes": 8179877,
+      "sha256": "445126865e56accb2a01d9713c9a52f1401378aa01fcfaeafadd725842041389"
+    },
+    {
+      "name": "mobilenetv2",
+      "file": "mobilenetv2.onnx",
+      "bytes": 14246826,
+      "sha256": "c1c513582d56afceff8516c73804e484c81c6a830712ab6d682253f4a3cd042f"
+    },
+    {
+      "name": "resnet18",
+      "file": "resnet18.onnx",
+      "bytes": 46820737,
+      "sha256": "4e8f8653e7a2222b3904cc3fe8e304cd8b339ce1d05fd24688162f86fb6df52c"
+    },
+    {
+      "name": "resnet50",
+      "file": "resnet50.onnx",
+      "bytes": 102442452,
+      "sha256": "79102261eb6e5fd7af5d27f41316293e388c5cb691e5d25bfb035c4f64fefe31"
+    }
+  ],
+  "experiment": "model-validation",
+  "deployments": {
+    "wasm": "R2 Wasmtime AOT (host process)",
+    "docker": "R3 Docker, native binary"
+  }
+}

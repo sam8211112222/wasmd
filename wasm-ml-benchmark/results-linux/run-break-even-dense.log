@@ -1,0 +1,5 @@
+[break-even] mnist: no predicted crossover (docker cheaper for every N) - skipped
+[break-even] mobilenetv2: no predicted crossover (docker cheaper for every N) - skipped
+[break-even] resnet50: no predicted crossover (docker cheaper for every N) - skipped
+[break-even] squeezenet: no predicted crossover (docker cheaper for every N) - skipped
+[break-even] resnet18: no predicted crossover (docker cheaper for every N) - skipped

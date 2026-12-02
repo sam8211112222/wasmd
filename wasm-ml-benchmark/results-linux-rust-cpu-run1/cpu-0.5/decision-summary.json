@@ -1,0 +1,1156 @@
+{
+  "accuracy": {
+    "per_model": {
+      "mnist": {
+        "wasm": {
+          "runs": 60,
+          "mae_ms": 5.898269424074135,
+          "mae_ci95_ms": [
+            3.9768554089352772,
+            8.11194481935189
+          ],
+          "mape_pct": 15.426389454847243,
+          "mape_ci95_pct": [
+            12.085061516758048,
+            19.058730802144222
+          ],
+          "max_ape_pct": 53.95447375935495,
+          "mean_signed_error_pct": 3.6201831395765187
+        },
+        "docker": {
+          "runs": 60,
+          "mae_ms": 5.157376722222091,
+          "mae_ci95_ms": [
+            4.2387534286109725,
+            6.110759204166567
+          ],
+          "mape_pct": 5.825636478364501,
+          "mape_ci95_pct": [
+            4.758353150695996,
+            6.962570238284836
+          ],
+          "max_ape_pct": 18.24882784635181,
+          "mean_signed_error_pct": 3.971000511006298
+        }
+      },
+      "squeezenet": {
+        "wasm": {
+          "runs": 60,
+          "mae_ms": 48.51370946666689,
+          "mae_ci95_ms": [
+            39.031049439444665,
+            58.55365022375019
+          ],
+          "mape_pct": 7.078206789092444,
+          "mape_ci95_pct": [
+            5.245429177879019,
+            9.093867137173582
+          ],
+          "max_ape_pct": 30.740670433830353,
+          "mean_signed_error_pct": -4.123346211973798
+        },
+        "docker": {
+          "runs": 60,
+          "mae_ms": 23.66729152407423,
+          "mae_ci95_ms": [
+            16.348776129259452,
+            33.59184649365753
+          ],
+          "mape_pct": 7.402798408229651,
+          "mape_ci95_pct": [
+            5.300563900087632,
+            9.97846128791396
+          ],
+          "max_ape_pct": 52.057344705741414,
+          "mean_signed_error_pct": 3.6831422344848743
+        }
+      },
+      "lcnet_050": {
+        "wasm": {
+          "runs": 60,
+          "mae_ms": 44.411612116667435,
+          "mae_ci95_ms": [
+            33.48537202708401,
+            56.04975178027857
+          ],
+          "mape_pct": 12.706321916593284,
+          "mape_ci95_pct": [
+            10.194871809401858,
+            15.326796409347466
+          ],
+          "max_ape_pct": 35.12979175649521,
+          "mean_signed_error_pct": -10.61723319964808
+        },
+        "docker": {
+          "runs": 60,
+          "mae_ms": 33.29909639629633,
+          "mae_ci95_ms": [
+            23.493256700000007,
+            44.13628251560187
+          ],
+          "mape_pct": 10.242485704779918,
+          "mape_ci95_pct": [
+            8.588493497315708,
+            11.894597123483548
+          ],
+          "max_ape_pct": 23.60822672391793,
+          "mean_signed_error_pct": -3.7250555005165067
+        }
+      },
+      "mobilenetv3_small_075": {
+        "wasm": {
+          "runs": 60,
+          "mae_ms": 42.85541453518495,
+          "mae_ci95_ms": [
+            34.81346902666645,
+            51.84665202166628
+          ],
+          "mape_pct": 10.57178399033858,
+          "mape_ci95_pct": [
+            8.402159375514112,
+            12.829545750144316
+          ],
+          "max_ape_pct": 34.085432073771166,
+          "mean_signed_error_pct": -6.699421374787749
+        },
+        "docker": {
+          "runs": 60,
+          "mae_ms": 19.376274583333515,
+          "mae_ci95_ms": [
+            16.00208686000044,
+            22.84693114305618
+          ],
+          "mape_pct": 8.479923555867593,
+          "mape_ci95_pct": [
+            6.763499040058841,
+            10.354146353700363
+          ],
+          "max_ape_pct": 31.63683812151701,
+          "mean_signed_error_pct": -0.9850375931746319
+        }
+      },
+      "mobilenetv2_050": {
+        "wasm": {
+          "runs": 60,
+          "mae_ms": 36.74459470000032,
+          "mae_ci95_ms": [
+            30.741792476667047,
+            43.12986497041696
+          ],
+          "mape_pct": 8.138589699236098,
+          "mape_ci95_pct": [
+            6.025519355261453,
+            10.667467953384646
+          ],
+          "max_ape_pct": 46.407035427789175,
+          "mean_signed_error_pct": -3.2710684296408576
+        },
+        "docker": {
+          "runs": 60,
+          "mae_ms": 26.426612874073783,
+          "mae_ci95_ms": [
+            22.74299141499984,
+            30.401637263240644
+          ],
+          "mape_pct": 10.476186310849943,
+          "mape_ci95_pct": [
+            8.087615211294395,
+            13.065686930893873
+          ],
+          "max_ape_pct": 35.690558070094944,
+          "mean_signed_error_pct": 7.2576177637410115
+        }
+      },
+      "mobilenetv2": {
+        "wasm": {
+          "runs": 60,
+          "mae_ms": 30.463771183333694,
+          "mae_ci95_ms": [
+            24.143831351945177,
+            37.100047629583514
+          ],
+          "mape_pct": 2.708288012559569,
+          "mape_ci95_pct": [
+            1.8645042368465186,
+            3.701619485338369
+          ],
+          "max_ape_pct": 16.311529208938143,
+          "mean_signed_error_pct": -0.2696827521709319
+        },
+        "docker": {
+          "runs": 60,
+          "mae_ms": 43.03130241851805,
+          "mae_ci95_ms": [
+            32.702236778101486,
+            53.85016145231425
+          ],
+          "mape_pct": 4.453697424834199,
+          "mape_ci95_pct": [
+            3.472931406419244,
+            5.598420991525546
+          ],
+          "max_ape_pct": 21.008316411127822,
+          "mean_signed_error_pct": 1.368693862355692
+        }
+      },
+      "shufflenet_v2_x0_5": {
+        "wasm": {
+          "runs": 60,
+          "mae_ms": 35.988020485185544,
+          "mae_ci95_ms": [
+            30.344560954166706,
+            41.6243072396762
+          ],
+          "mape_pct": 13.830116272823377,
+          "mape_ci95_pct": [
+            11.011587456738217,
+            16.781901693716833
+          ],
+          "max_ape_pct": 38.55436683152156,
+          "mean_signed_error_pct": -10.28256220760438
+        },
+        "docker": {
+          "runs": 60,
+          "mae_ms": 57.91429311481537,
+          "mae_ci95_ms": [
+            43.656153857870784,
+            73.40432451657462
+          ],
+          "mape_pct": 19.015326489448118,
+          "mape_ci95_pct": [
+            16.284796956869716,
+            21.907019445080103
+          ],
+          "max_ape_pct": 41.24909580916968,
+          "mean_signed_error_pct": -15.67575018460616
+        }
+      },
+      "tinynet_e": {
+        "wasm": {
+          "runs": 60,
+          "mae_ms": 47.50979569444524,
+          "mae_ci95_ms": [
+            34.81878493180662,
+            60.9794617059727
+          ],
+          "mape_pct": 12.675961298486504,
+          "mape_ci95_pct": [
+            10.278652115055225,
+            15.368338927262453
+          ],
+          "max_ape_pct": 49.45386311317068,
+          "mean_signed_error_pct": 3.612215488975353
+        },
+        "docker": {
+          "runs": 60,
+          "mae_ms": 53.502775614815526,
+          "mae_ci95_ms": [
+            37.80548504449121,
+            70.19027384138947
+          ],
+          "mape_pct": 16.716692615404746,
+          "mape_ci95_pct": [
+            13.122297632537268,
+            20.42784441818984
+          ],
+          "max_ape_pct": 41.27539813203292,
+          "mean_signed_error_pct": -14.719691506299064
+        }
+      },
+      "mnasnet_small": {
+        "wasm": {
+          "runs": 60,
+          "mae_ms": 28.66399718148127,
+          "mae_ci95_ms": [
+            23.61037932759233,
+            34.17239914620339
+          ],
+          "mape_pct": 5.94565298194433,
+          "mape_ci95_pct": [
+            4.633827907649528,
+            7.408737835120385
+          ],
+          "max_ape_pct": 22.828985381093432,
+          "mean_signed_error_pct": -3.6111219167559017
+        },
+        "docker": {
+          "runs": 60,
+          "mae_ms": 36.76767882222227,
+          "mae_ci95_ms": [
+            26.316042208610853,
+            48.2670423577778
+          ],
+          "mape_pct": 9.536057399107026,
+          "mape_ci95_pct": [
+            7.3880658534933445,
+            12.020050296750663
+          ],
+          "max_ape_pct": 38.45365811196266,
+          "mean_signed_error_pct": 2.0235924976292337
+        }
+      },
+      "lcnet_100": {
+        "wasm": {
+          "runs": 60,
+          "mae_ms": 27.086273537038426,
+          "mae_ci95_ms": [
+            21.575956931715304,
+            33.209453881483824
+          ],
+          "mape_pct": 7.334431683919911,
+          "mape_ci95_pct": [
+            4.845549891379099,
+            10.341182705507698
+          ],
+          "max_ape_pct": 59.88183075406549,
+          "mean_signed_error_pct": 3.676881635418852
+        },
+        "docker": {
+          "runs": 60,
+          "mae_ms": 25.73457185555549,
+          "mae_ci95_ms": [
+            19.582447066018528,
+            33.42444160157368
+          ],
+          "mape_pct": 7.429153839086774,
+          "mape_ci95_pct": [
+            5.759201714031255,
+            9.306005979020187
+          ],
+          "max_ape_pct": 34.81108126720333,
+          "mean_signed_error_pct": 1.6415959854549307
+        }
+      }
+    },
+    "per_n": {
+      "1": 13.506375888704945,
+      "2": 12.207352921181904,
+      "5": 9.40280976777656,
+      "10": 6.824397277620883,
+      "20": 7.9891720251736285,
+      "50": 8.868002217286216
+    },
+    "development": {
+      "runs": 720,
+      "mape_pct": 8.625858978799418,
+      "mape_ci95_pct": [
+        7.955258805982232,
+        9.278370219720916
+      ],
+      "p95_ape_pct": 26.283955053232898
+    },
+    "all": {
+      "runs": 1200,
+      "mape_pct": 9.79968501629069,
+      "mape_ci95_pct": [
+        9.251816602400265,
+        10.365135087448538
+      ],
+      "p95_ape_pct": 31.386631756930814
+    },
+    "held_out": {
+      "runs": 480,
+      "mape_pct": 11.5604240725276,
+      "mape_ci95_pct": [
+        10.588702016106398,
+        12.574466745185793
+      ],
+      "p95_ape_pct": 35.041553440370095
+    }
+  },
+  "break_even": {
+    "mnist": {
+      "predicted": {
+        "kind": "crossover",
+        "n_star": 696.5454101829908,
+        "cheaper_first": "wasm",
+        "cheaper_later": "docker"
+      },
+      "tested_n": [
+        348,
+        453,
+        557,
+        627,
+        695,
+        696,
+        697,
+        698,
+        699,
+        766,
+        871,
+        1045,
+        1393
+      ],
+      "measured_difference_ms": [
+        -1.6162484999999975,
+        -0.7427659999999889,
+        45.615976500000016,
+        74.56874850000001,
+        64.98420800000001,
+        93.9237745,
+        87.2394625,
+        61.27467299999998,
+        70.15994649999999,
+        87.10598950000002,
+        94.95704249999997,
+        132.623576,
+        215.144634
+      ],
+      "observed_crossings": [
+        454.66630197098203
+      ],
+      "source": "dense",
+      "inversion_observed": true,
+      "observed_n_star": 454.66630197098203,
+      "observed_ci95": [
+        351.415219937316,
+        490.07477577246135
+      ],
+      "abs_error": 241.87910821200882,
+      "rel_error_pct": 53.19926002069231
+    },
+    "squeezenet": {
+      "predicted": {
+        "kind": "none",
+        "n_star": null,
+        "cheaper_first": "docker",
+        "cheaper_later": null
+      },
+      "tested_n": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        50
+      ],
+      "measured_difference_ms": [
+        21.787406500000003,
+        102.7308845,
+        300.23766,
+        649.3994175,
+        1293.5028164999999,
+        3238.6986480000005
+      ],
+      "observed_crossings": [],
+      "source": "validation grid",
+      "no_crossover_confirmed": true
+    },
+    "lcnet_050": {
+      "predicted": {
+        "kind": "crossover",
+        "n_star": 3.517323016583484,
+        "cheaper_first": "wasm",
+        "cheaper_later": "docker"
+      },
+      "tested_n": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "measured_difference_ms": [
+        -2.6600944999999996,
+        34.103035999999975,
+        -17.733904999999993,
+        66.403325,
+        62.093946500000015,
+        102.38126749999998
+      ],
+      "observed_crossings": [
+        2.0723576709551437,
+        3.6578905958204593,
+        4.210773577879852
+      ],
+      "source": "dense",
+      "inversion_observed": true,
+      "observed_n_star": 2.0723576709551437,
+      "observed_ci95": [
+        2.0075512334129595,
+        3.8844495330907467
+      ],
+      "abs_error": 1.4449653456283404,
+      "rel_error_pct": 69.72567360741161
+    },
+    "mobilenetv3_small_075": {
+      "predicted": {
+        "kind": "crossover",
+        "n_star": 1.3779888349434943,
+        "cheaper_first": "wasm",
+        "cheaper_later": "docker"
+      },
+      "tested_n": [
+        1,
+        2,
+        3
+      ],
+      "measured_difference_ms": [
+        6.052958500000017,
+        61.105548,
+        59.64543349999997
+      ],
+      "observed_crossings": [],
+      "source": "dense",
+      "inversion_observed": false
+    },
+    "mobilenetv2_050": {
+      "predicted": {
+        "kind": "crossover",
+        "n_star": 1.1336052544240574,
+        "cheaper_first": "wasm",
+        "cheaper_later": "docker"
+      },
+      "tested_n": [
+        1,
+        2,
+        3
+      ],
+      "measured_difference_ms": [
+        32.79024449999997,
+        33.658660999999995,
+        107.44893399999998
+      ],
+      "observed_crossings": [],
+      "source": "dense",
+      "inversion_observed": false
+    },
+    "mobilenetv2": {
+      "predicted": {
+        "kind": "none",
+        "n_star": null,
+        "cheaper_first": "docker",
+        "cheaper_later": null
+      },
+      "tested_n": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        50
+      ],
+      "measured_difference_ms": [
+        110.22804050000002,
+        254.54205100000001,
+        624.727779,
+        1232.5517195,
+        2469.577894,
+        6115.6736015
+      ],
+      "observed_crossings": [],
+      "source": "validation grid",
+      "no_crossover_confirmed": true
+    },
+    "shufflenet_v2_x0_5": {
+      "predicted": {
+        "kind": "crossover",
+        "n_star": 2.0805964846408616,
+        "cheaper_first": "wasm",
+        "cheaper_later": "docker"
+      },
+      "tested_n": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "measured_difference_ms": [
+        -26.08141599999999,
+        40.502926,
+        41.22318299999998,
+        33.96391350000002
+      ],
+      "observed_crossings": [
+        1.3917049446850431
+      ],
+      "source": "dense",
+      "inversion_observed": true,
+      "observed_n_star": 1.3917049446850431,
+      "observed_ci95": [
+        1.0540273082513674,
+        1.9875254368134585
+      ],
+      "abs_error": 0.6888915399558184,
+      "rel_error_pct": 49.4998269990139
+    },
+    "tinynet_e": {
+      "predicted": {
+        "kind": "none",
+        "n_star": null,
+        "cheaper_first": "docker",
+        "cheaper_later": null
+      },
+      "tested_n": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        50
+      ],
+      "measured_difference_ms": [
+        21.6755225,
+        44.651252,
+        55.421874,
+        124.71140899999995,
+        164.85029099999997,
+        454.838433
+      ],
+      "observed_crossings": [],
+      "source": "validation grid",
+      "no_crossover_confirmed": true
+    },
+    "mnasnet_small": {
+      "predicted": {
+        "kind": "none",
+        "n_star": null,
+        "cheaper_first": "docker",
+        "cheaper_later": null
+      },
+      "tested_n": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        50
+      ],
+      "measured_difference_ms": [
+        51.42577299999999,
+        102.957739,
+        159.40439650000005,
+        297.60771299999993,
+        607.2905364999999,
+        1362.0947295
+      ],
+      "observed_crossings": [],
+      "source": "validation grid",
+      "no_crossover_confirmed": true
+    },
+    "lcnet_100": {
+      "predicted": {
+        "kind": "none",
+        "n_star": null,
+        "cheaper_first": "docker",
+        "cheaper_later": null
+      },
+      "tested_n": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        50
+      ],
+      "measured_difference_ms": [
+        -2.593040000000002,
+        50.885065,
+        185.52263949999997,
+        357.33208449999995,
+        789.9820784999998,
+        2051.3392114999997
+      ],
+      "observed_crossings": [
+        1.0484878811618326
+      ],
+      "source": "validation grid",
+      "no_crossover_confirmed": false
+    }
+  },
+  "decisions": {
+    "all": {
+      "always_docker": {
+        "workloads": 60,
+        "correct": 51,
+        "accuracy_pct": 85.0,
+        "mean_excess_cost_pct": 19.687943190538522,
+        "max_excess_cost_pct": 229.09812787832857,
+        "total_time_vs_oracle_pct": 1.5424744668601775
+      },
+      "always_wasm": {
+        "workloads": 60,
+        "correct": 9,
+        "accuracy_pct": 15.0,
+        "mean_excess_cost_pct": 76.25533120346397,
+        "max_excess_cost_pct": 224.26066554476995,
+        "total_time_vs_oracle_pct": 126.84163901969426
+      },
+      "cold_start_only": {
+        "workloads": 60,
+        "correct": 37,
+        "accuracy_pct": 61.66666666666667,
+        "mean_excess_cost_pct": 28.50898798099419,
+        "max_excess_cost_pct": 173.33089009653185,
+        "total_time_vs_oracle_pct": 32.3187197400852
+      },
+      "proposed": {
+        "workloads": 60,
+        "correct": 55,
+        "accuracy_pct": 91.66666666666666,
+        "mean_excess_cost_pct": 1.2978008992563912,
+        "max_excess_cost_pct": 32.79215222470708,
+        "total_time_vs_oracle_pct": 0.4566691616348928
+      }
+    },
+    "development": {
+      "always_docker": {
+        "workloads": 36,
+        "correct": 28,
+        "accuracy_pct": 77.77777777777779,
+        "mean_excess_cost_pct": 32.756637300792754,
+        "max_excess_cost_pct": 229.09812787832857,
+        "total_time_vs_oracle_pct": 2.271387599200758
+      },
+      "always_wasm": {
+        "workloads": 36,
+        "correct": 8,
+        "accuracy_pct": 22.22222222222222,
+        "mean_excess_cost_pct": 79.9130840290487,
+        "max_excess_cost_pct": 224.26066554476995,
+        "total_time_vs_oracle_pct": 139.4536462842781
+      },
+      "cold_start_only": {
+        "workloads": 36,
+        "correct": 20,
+        "accuracy_pct": 55.55555555555556,
+        "mean_excess_cost_pct": 37.338689297618075,
+        "max_excess_cost_pct": 173.33089009653185,
+        "total_time_vs_oracle_pct": 40.69795156246529
+      },
+      "proposed": {
+        "workloads": 36,
+        "correct": 34,
+        "accuracy_pct": 94.44444444444444,
+        "mean_excess_cost_pct": 0.9326881712049805,
+        "max_excess_cost_pct": 24.572335552257087,
+        "total_time_vs_oracle_pct": 0.28802961867628873
+      }
+    },
+    "held_out": {
+      "always_docker": {
+        "workloads": 24,
+        "correct": 23,
+        "accuracy_pct": 95.83333333333334,
+        "mean_excess_cost_pct": 0.08490202515716491,
+        "max_excess_cost_pct": 2.0376486037719577,
+        "total_time_vs_oracle_pct": 0.032322931410222466
+      },
+      "always_wasm": {
+        "workloads": 24,
+        "correct": 1,
+        "accuracy_pct": 4.166666666666666,
+        "mean_excess_cost_pct": 70.76870196508688,
+        "max_excess_cost_pct": 151.01981752490187,
+        "total_time_vs_oracle_pct": 100.71226736938752
+      },
+      "cold_start_only": {
+        "workloads": 24,
+        "correct": 17,
+        "accuracy_pct": 70.83333333333334,
+        "mean_excess_cost_pct": 15.26443600605836,
+        "max_excess_cost_pct": 136.2310293519362,
+        "total_time_vs_oracle_pct": 14.9587501620571
+      },
+      "proposed": {
+        "workloads": 24,
+        "correct": 21,
+        "accuracy_pct": 87.5,
+        "mean_excess_cost_pct": 1.8454699913335075,
+        "max_excess_cost_pct": 32.79215222470708,
+        "total_time_vs_oracle_pct": 0.8060540930308946
+      }
+    },
+    "wrong_proposed": [
+      {
+        "model": "mobilenetv3_small_075",
+        "n": 1,
+        "margin_pct": 9.004438611122213
+      },
+      {
+        "model": "mobilenetv2_050",
+        "n": 1,
+        "margin_pct": 24.572335552257094
+      },
+      {
+        "model": "shufflenet_v2_x0_5",
+        "n": 1,
+        "margin_pct": 32.79215222470708
+      },
+      {
+        "model": "shufflenet_v2_x0_5",
+        "n": 2,
+        "margin_pct": 9.461478963525137
+      },
+      {
+        "model": "lcnet_100",
+        "n": 1,
+        "margin_pct": 2.037648603771949
+      }
+    ],
+    "oracle_choices": {
+      "mobilenetv2_050": {
+        "1": "docker",
+        "2": "docker",
+        "5": "docker",
+        "10": "docker",
+        "20": "docker",
+        "50": "docker"
+      },
+      "squeezenet": {
+        "1": "docker",
+        "2": "docker",
+        "5": "docker",
+        "10": "docker",
+        "20": "docker",
+        "50": "docker"
+      },
+      "tinynet_e": {
+        "1": "docker",
+        "2": "docker",
+        "5": "docker",
+        "10": "docker",
+        "20": "docker",
+        "50": "docker"
+      },
+      "lcnet_100": {
+        "1": "wasm",
+        "2": "docker",
+        "5": "docker",
+        "10": "docker",
+        "20": "docker",
+        "50": "docker"
+      },
+      "mobilenetv2": {
+        "1": "docker",
+        "2": "docker",
+        "5": "docker",
+        "10": "docker",
+        "20": "docker",
+        "50": "docker"
+      },
+      "mnist": {
+        "1": "wasm",
+        "2": "wasm",
+        "5": "wasm",
+        "10": "wasm",
+        "20": "wasm",
+        "50": "wasm"
+      },
+      "mobilenetv3_small_075": {
+        "1": "docker",
+        "2": "docker",
+        "5": "docker",
+        "10": "docker",
+        "20": "docker",
+        "50": "docker"
+      },
+      "mnasnet_small": {
+        "1": "docker",
+        "2": "docker",
+        "5": "docker",
+        "10": "docker",
+        "20": "docker",
+        "50": "docker"
+      },
+      "lcnet_050": {
+        "1": "wasm",
+        "2": "wasm",
+        "5": "docker",
+        "10": "docker",
+        "20": "docker",
+        "50": "docker"
+      },
+      "shufflenet_v2_x0_5": {
+        "1": "docker",
+        "2": "docker",
+        "5": "docker",
+        "10": "docker",
+        "20": "docker",
+        "50": "docker"
+      }
+    },
+    "measurement_cost": {
+      "per_model": {
+        "mobilenetv2_050": {
+          "profiling_s": 6.626889847000002,
+          "full_measurement_s": 99.94488369399997,
+          "reduction_pct": 93.3694556418821
+        },
+        "squeezenet": {
+          "profiling_s": 7.468432255,
+          "full_measurement_s": 119.939927776,
+          "reduction_pct": 93.77318930110742
+        },
+        "tinynet_e": {
+          "profiling_s": 3.173834299999995,
+          "full_measurement_s": 40.921158451999986,
+          "reduction_pct": 92.24402626889739
+        },
+        "lcnet_100": {
+          "profiling_s": 6.234392371000002,
+          "full_measurement_s": 97.30318071499997,
+          "reduction_pct": 93.59281749559608
+        },
+        "mobilenetv2": {
+          "profiling_s": 16.319948283000002,
+          "full_measurement_s": 264.8338515900001,
+          "reduction_pct": 93.83766531921094
+        },
+        "mnist": {
+          "profiling_s": 1.5983974689999996,
+          "full_measurement_s": 12.082258017999997,
+          "reduction_pct": 86.770705718925
+        },
+        "mobilenetv3_small_075": {
+          "profiling_s": 4.280890444000001,
+          "full_measurement_s": 57.92731893099999,
+          "reduction_pct": 92.60989370300535
+        },
+        "mnasnet_small": {
+          "profiling_s": 5.467897841000005,
+          "full_measurement_s": 78.25131593,
+          "reduction_pct": 93.01238864035037
+        },
+        "lcnet_050": {
+          "profiling_s": 3.2411347420000003,
+          "full_measurement_s": 48.43077314300002,
+          "reduction_pct": 93.30769564130227
+        },
+        "shufflenet_v2_x0_5": {
+          "profiling_s": 3.3360329770000026,
+          "full_measurement_s": 47.043955303999994,
+          "reduction_pct": 92.90868942578825
+        }
+      },
+      "profiling_s": 57.747850529000004,
+      "full_measurement_s": 866.678623553,
+      "reduction_pct": 93.33687840456255
+    }
+  },
+  "decisions_near_break_even": {
+    "all": {
+      "always_docker": {
+        "workloads": 29,
+        "correct": 24,
+        "accuracy_pct": 82.75862068965517,
+        "mean_excess_cost_pct": 1.424970513648927,
+        "max_excess_cost_pct": 23.418975865128377,
+        "total_time_vs_oracle_pct": 1.1733105227284657
+      },
+      "always_wasm": {
+        "workloads": 29,
+        "correct": 5,
+        "accuracy_pct": 17.24137931034483,
+        "mean_excess_cost_pct": 39.61110031596202,
+        "max_excess_cost_pct": 107.7890835417295,
+        "total_time_vs_oracle_pct": 41.060254755407314
+      },
+      "cold_start_only": {
+        "workloads": 29,
+        "correct": 5,
+        "accuracy_pct": 17.24137931034483,
+        "mean_excess_cost_pct": 39.61110031596202,
+        "max_excess_cost_pct": 107.7890835417295,
+        "total_time_vs_oracle_pct": 41.060254755407314
+      },
+      "proposed": {
+        "workloads": 29,
+        "correct": 20,
+        "accuracy_pct": 68.96551724137932,
+        "mean_excess_cost_pct": 11.057090998884902,
+        "max_excess_cost_pct": 75.06680893301328,
+        "total_time_vs_oracle_pct": 9.85740771339698
+      }
+    },
+    "development": {
+      "always_docker": {
+        "workloads": 25,
+        "correct": 21,
+        "accuracy_pct": 84.0,
+        "mean_excess_cost_pct": 0.7162067612276202,
+        "max_excess_cost_pct": 13.398956334030142,
+        "total_time_vs_oracle_pct": 0.6375756755159667
+      },
+      "always_wasm": {
+        "workloads": 25,
+        "correct": 4,
+        "accuracy_pct": 16.0,
+        "mean_excess_cost_pct": 43.04835513941222,
+        "max_excess_cost_pct": 107.7890835417295,
+        "total_time_vs_oracle_pct": 44.64628097033514
+      },
+      "cold_start_only": {
+        "workloads": 25,
+        "correct": 4,
+        "accuracy_pct": 16.0,
+        "mean_excess_cost_pct": 43.04835513941222,
+        "max_excess_cost_pct": 107.7890835417295,
+        "total_time_vs_oracle_pct": 44.64628097033514
+      },
+      "proposed": {
+        "workloads": 25,
+        "correct": 17,
+        "accuracy_pct": 68.0,
+        "mean_excess_cost_pct": 11.81099628975085,
+        "max_excess_cost_pct": 75.06680893301328,
+        "total_time_vs_oracle_pct": 10.361623984522605
+      }
+    },
+    "held_out": {
+      "always_docker": {
+        "workloads": 4,
+        "correct": 3,
+        "accuracy_pct": 75.0,
+        "mean_excess_cost_pct": 5.854743966282094,
+        "max_excess_cost_pct": 23.418975865128377,
+        "total_time_vs_oracle_pct": 4.3950312659628565
+      },
+      "always_wasm": {
+        "workloads": 4,
+        "correct": 1,
+        "accuracy_pct": 25.0,
+        "mean_excess_cost_pct": 18.128257669398252,
+        "max_excess_cost_pct": 27.370884717310616,
+        "total_time_vs_oracle_pct": 19.495155709622747
+      },
+      "cold_start_only": {
+        "workloads": 4,
+        "correct": 1,
+        "accuracy_pct": 25.0,
+        "mean_excess_cost_pct": 18.128257669398252,
+        "max_excess_cost_pct": 27.370884717310616,
+        "total_time_vs_oracle_pct": 19.495155709622747
+      },
+      "proposed": {
+        "workloads": 4,
+        "correct": 3,
+        "accuracy_pct": 75.0,
+        "mean_excess_cost_pct": 6.345182930972731,
+        "max_excess_cost_pct": 25.380731723890925,
+        "total_time_vs_oracle_pct": 6.825228589313537
+      }
+    },
+    "wrong_proposed": [
+      {
+        "model": "mnist",
+        "n": 557,
+        "margin_pct": 38.41180404710281
+      },
+      {
+        "model": "mnist",
+        "n": 627,
+        "margin_pct": 61.94898250764652
+      },
+      {
+        "model": "mnist",
+        "n": 695,
+        "margin_pct": 51.50628329229069
+      },
+      {
+        "model": "mnist",
+        "n": 696,
+        "margin_pct": 75.06680893301326
+      },
+      {
+        "model": "lcnet_050",
+        "n": 3,
+        "margin_pct": 27.46856414106332
+      },
+      {
+        "model": "lcnet_050",
+        "n": 4,
+        "margin_pct": 13.398956334030132
+      },
+      {
+        "model": "mobilenetv3_small_075",
+        "n": 1,
+        "margin_pct": 3.617134639034479
+      },
+      {
+        "model": "mobilenetv2_050",
+        "n": 1,
+        "margin_pct": 23.85637334958996
+      },
+      {
+        "model": "shufflenet_v2_x0_5",
+        "n": 2,
+        "margin_pct": 25.380731723890925
+      }
+    ],
+    "oracle_choices": {
+      "mobilenetv2_050": {
+        "1": "docker",
+        "2": "docker",
+        "3": "docker"
+      },
+      "mnist": {
+        "348": "wasm",
+        "453": "wasm",
+        "557": "docker",
+        "627": "docker",
+        "695": "docker",
+        "696": "docker",
+        "697": "docker",
+        "698": "docker",
+        "699": "docker",
+        "766": "docker",
+        "871": "docker",
+        "1045": "docker",
+        "1393": "docker"
+      },
+      "mobilenetv3_small_075": {
+        "1": "docker",
+        "2": "docker",
+        "3": "docker"
+      },
+      "lcnet_050": {
+        "2": "wasm",
+        "3": "docker",
+        "4": "wasm",
+        "5": "docker",
+        "6": "docker",
+        "7": "docker"
+      },
+      "shufflenet_v2_x0_5": {
+        "1": "wasm",
+        "2": "docker",
+        "3": "docker",
+        "4": "docker"
+      }
+    },
+    "measurement_cost": {
+      "per_model": {
+        "mobilenetv2_050": {
+          "profiling_s": 6.626889847000002,
+          "full_measurement_s": 14.706134233000004,
+          "reduction_pct": 54.93792085666188
+        },
+        "mnist": {
+          "profiling_s": 1.5983974689999996,
+          "full_measurement_s": 55.84718113199999,
+          "reduction_pct": 97.13790841972482
+        },
+        "mobilenetv3_small_075": {
+          "profiling_s": 4.280890444000001,
+          "full_measurement_s": 13.929597512000003,
+          "reduction_pct": 69.2676659156008
+        },
+        "lcnet_050": {
+          "profiling_s": 3.2411347420000003,
+          "full_measurement_s": 24.73760202000001,
+          "reduction_pct": 86.89794289931746
+        },
+        "shufflenet_v2_x0_5": {
+          "profiling_s": 3.3360329770000026,
+          "full_measurement_s": 16.925434694000003,
+          "reduction_pct": 80.28982394063644
+        }
+      },
+      "profiling_s": 19.083345479000005,
+      "full_measurement_s": 126.145949591,
+      "reduction_pct": 84.8720109199911
+    }
+  }
+}

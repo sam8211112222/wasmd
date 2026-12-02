@@ -1,0 +1,8 @@
+node_modules
+.venv
+results
+dist
+datasets/_raw
+**/*.part
+results-linux
+rust

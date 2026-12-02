@@ -1,0 +1,42 @@
+{
+  "name": "wasm-ml-benchmark",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "models": "bash scripts/download_models.sh",
+    "data": ".venv/bin/python scripts/prepare_data.py",
+    "docker:build": "npm run build && docker build --build-arg NODE_VERSION=$(node -p process.versions.node) -t wasm-ml-benchmark:latest . && docker build -f Dockerfile.bundled -t wasm-ml-benchmark:bundled .",
+    "verify": "node dist/scripts/verify_consistency.js",
+    "bench:first-round": "node dist/scripts/run_all.js --profile first-round",
+    "bench:poc": "node dist/scripts/run_all.js --profile poc",
+    "bench:full": "node dist/scripts/run_all.js --profile full",
+    "analyze": ".venv/bin/python scripts/analyze.py",
+    "bench:churn": "node dist/experiments/session-churn.js",
+    "bench:switch": "node dist/experiments/model-switch.js",
+    "analyze:lifecycle": ".venv/bin/python scripts/analyze_lifecycle.py",
+    "advisor": "node dist/src/advisor.js",
+    "bench:validation": "node dist/experiments/model-validation.js",
+    "bench:break-even-dense": "node dist/experiments/break-even-validation.js",
+    "analyze:decision": ".venv/bin/python scripts/analyze_decision.py",
+    "build:rust": "bash scripts/build_rust.sh",
+    "verify:rust": "node dist/scripts/verify_tract.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "Performance cost modelling for deployment decisions of ML inference: WebAssembly vs Docker (ONNX Runtime)",
+  "dependencies": {
+    "onnxruntime-node": "1.22.0",
+    "onnxruntime-web": "1.22.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.6",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  }
+}

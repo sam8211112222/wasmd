@@ -1,0 +1,12 @@
+# Docker deployment of the native Rust worker: binary + models + pre-processed inputs.
+# The binary is built on the host (scripts/build_rust.sh), so the base image must
+# provide a glibc at least as new as the host's.
+ARG BASE_IMAGE=ubuntu:24.04
+FROM ${BASE_IMAGE}
+
+WORKDIR /app
+COPY rust/dist/tract-infer /app/tract-infer
+COPY models ./models
+COPY datasets ./datasets
+
+ENTRYPOINT ["/app/tract-infer"]

@@ -1,0 +1,67 @@
+{
+  "generated_at": "2026-11-25T10:51:28.884Z",
+  "host": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "os_release": "24.3.0",
+    "os_version": "Darwin Kernel Version 24.3.0: Thu Jan  2 20:24:16 PST 2025; root:xnu-11215.81.4~3/RELEASE_ARM64_T6000",
+    "cpu_model": "Apple M1 Pro",
+    "cpu_count": 10,
+    "total_memory": 34359738368
+  },
+  "node": "v22.23.5",
+  "packages": {
+    "onnxruntime-node": "1.22.0",
+    "onnxruntime-web": "1.22.0"
+  },
+  "docker": {
+    "image": "wasm-ml-benchmark:bundled",
+    "model_storage": "image",
+    "client_server": "24.0.2 / 24.0.2",
+    "server_os": "Docker Desktop / 5.15.49-linuxkit-pr / aarch64",
+    "container_node": "v22.23.5"
+  },
+  "settings": {
+    "threads": 1,
+    "batch_size": 1,
+    "graph_optimization_level": "all",
+    "cpuset": null
+  },
+  "models": [
+    {
+      "name": "mnist",
+      "file": "mnist.onnx",
+      "bytes": 26454,
+      "sha256": "2f06e72de813a8635c9bc0397ac447a601bdbfa7df4bebc278723b958831c9bf"
+    },
+    {
+      "name": "mobilenetv2",
+      "file": "mobilenetv2.onnx",
+      "bytes": 14246826,
+      "sha256": "c1c513582d56afceff8516c73804e484c81c6a830712ab6d682253f4a3cd042f"
+    },
+    {
+      "name": "resnet50",
+      "file": "resnet50.onnx",
+      "bytes": 102442452,
+      "sha256": "79102261eb6e5fd7af5d27f41316293e388c5cb691e5d25bfb035c4f64fefe31"
+    },
+    {
+      "name": "squeezenet",
+      "file": "squeezenet.onnx",
+      "bytes": 4956208,
+      "sha256": "1eeff551a67ae8d565ca33b572fc4b66e3ef357b0eb2863bb9ff47a918cc4088"
+    },
+    {
+      "name": "resnet18",
+      "file": "resnet18.onnx",
+      "bytes": 46820737,
+      "sha256": "4e8f8653e7a2222b3904cc3fe8e304cd8b339ce1d05fd24688162f86fb6df52c"
+    }
+  ],
+  "experiment": "model-validation",
+  "deployments": {
+    "wasm": "G2 host WASM",
+    "docker": "G3 Docker native"
+  }
+}
