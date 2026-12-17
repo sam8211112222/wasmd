@@ -44,7 +44,7 @@ to those of the development models?
 RQ2 and RQ3 are the main contributions; RQ1 provides the basis and RQ4 shows that the
 method is not tied to the models it was developed on.
 
-| RQ | Experiments | Metrics | Result (details in *CPU limits* and `results/`) |
+| RQ | Experiments | Metrics | Result (details in *CPU limits* and `results-linux-rust/`) |
 |---|---|---|---|
 | RQ1 | 1, 3, under every CPU limit | `S`, `F`, `I`; break-even point `N*`; throttling statistics | Of 60 workloads WASM is faster for 27 without a limit, 19 at 0.75 CPU, 9 at 0.5 CPU and 6 at 0.25 CPU: the break-even point moves towards smaller `N` and then disappears |
 | RQ2 | 2, 3 | MAPE with 95% CI; predicted vs observed `N*` | MAPE 4.4% without a limit, 4.1% at 1 CPU, 5.6% at 0.75 CPU, 9.7% at 0.5 CPU, 14.5% at 0.25 CPU. Without a limit all 9 predicted break-even points were observed (error 4.7% to 24.7%) and both "no break-even" predictions were confirmed |
@@ -215,7 +215,7 @@ Conditions are compared on the 60 workloads that all of them measured (10 models
 ResNet18, x `N` in 1, 2, 5, 10, 20, 50; 10 repetitions). The unlimited run also has
 ResNet18 and `N` = 100 (77 workloads, 77/77 correct, MAPE 4.0%); those extra workloads are
 left out here. Cells: correct decisions, and in brackets the total time of the chosen
-deployments relative to the oracle. Full tables: `results/cpu-limit-summary.md`.
+deployments relative to the oracle. Full tables: `results-linux-rust/cpu-limit-summary.md`.
 
 | CPU | cost-model MAPE | proposed | always Docker | always WASM | cold-start only |
 |---|---:|---:|---:|---:|---:|
@@ -277,7 +277,9 @@ What the data support:
 - Repeatability: the limits were measured twice, in two full runs on different days. The
   number of correct decisions of the proposed method moved by at most two workloads
   (59, 56, 55, 59 in the first run for 1, 0.75, 0.5, 0.25 CPU; 57, 57, 56, 60 in the
-  second, reported here), MAPE by at most one percentage point. Workloads that flip
+  second, reported here), MAPE by at most one percentage point. The first run is kept
+  in `results-linux-rust-cpu-run1/`, the second in `results-linux-rust/cpu-<cpus>/`.
+  Workloads that flip
   have a measured gap between the two deployments of a few percent.
 - VM caveat: a fixed workload consumed more CPU time under 0.25 CPU than under 1 CPU,
   and not equally: the median ratio is 1.64 for WASM and 1.27 for Docker (1.07 and 1.03
@@ -325,6 +327,11 @@ Every deployment reads exactly the same `inputs.bin`; no image decoding happens 
 
 Reference environment of the reported results:
 
+- Where the data are: the scripts write to `results/`. The reported runs were copied
+  from the VM into `results-linux-rust/` (unlimited at the top level, limits in
+  `cpu-<cpus>/`, comparison in `cpu-limit-summary.md`); the first run of the limits is
+  in `results-linux-rust-cpu-run1/`.
+
 - Host: Apple M1 Pro, macOS 15.3; used only to run the VM.
 - VM: Lima 2.3 (`vz`), 4 vCPU, 8 GB RAM, 30 GB disk, Ubuntu 24.04 (aarch64, kernel 6.8).
   The project lives on the VM's own disk, not on a shared folder.
@@ -357,7 +364,10 @@ scripts/
   download_models.sh, prepare_data.py, build_rust.sh, verify_tract.ts
   analyze_decision.py   analysis of the four experiments
   verify_consistency.ts, run_all.ts, analyze.py, analyze_lifecycle.py   pilot phases
-results/                CSV, JSON, figures, profiles/
+results/                output of the scripts; committed copy: macOS pilot, phase 1 and 2
+results-linux-rust/     reported results: unlimited, cpu-<cpus>/, cpu-limit-summary.md
+results-linux-rust-cpu-run1/   first run of the CPU limits (repeatability)
+results-linux/          ONNX Runtime decision pilot on Linux
 Dockerfile.tract        Docker deployment: native Rust binary + models + inputs
 Dockerfile, Dockerfile.bundled   Node.js / ONNX Runtime images (pilot)
 ```
